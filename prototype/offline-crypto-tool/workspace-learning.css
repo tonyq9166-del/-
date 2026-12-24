@@ -1,0 +1,62 @@
+/* No selectors for the existing form, controls, page geometry or global details. */
+[data-learning-panel]{grid-column:1/-1;min-width:0;max-width:100%;margin:10px 0 0;border:1px solid var(--border,rgba(128,128,128,.35));border-radius:8px;color:inherit;background:transparent;font-size:13px;line-height:1.75;overflow-wrap:anywhere;container:learning / inline-size}
+[data-learning-panel]>summary{display:list-item;min-height:34px;padding:5px 12px;box-sizing:border-box;cursor:pointer;user-select:none}
+[data-learning-panel]>summary strong{font-weight:600;margin-right:12px}
+[data-learning-panel] .learn-summary{opacity:.78;font-size:12px}
+[data-learning-panel]>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:5px}
+[data-learning-panel]>[data-learning-body]{padding:0 16px 14px;border-top:1px solid var(--border,rgba(128,128,128,.25))}
+[data-learning-panel] section{margin:16px 0 0;min-width:0}
+[data-learning-panel] h3{font-size:14px;margin:0 0 8px;font-weight:600;color:inherit}
+[data-learning-panel] p{margin:6px 0;max-width:110ch}
+[data-learning-panel] ul{margin:6px 0;padding-left:22px}
+[data-learning-panel] .learn-facts{margin:8px 0}
+[data-learning-panel] .learn-fact{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);padding:7px 0;border-bottom:1px solid var(--border,rgba(128,128,128,.18))}
+[data-learning-panel] dt{font-weight:500;min-width:0}
+[data-learning-panel] dd{margin:0;min-width:0}
+[data-learning-panel] .learn-role{display:inline-block;margin-right:8px;opacity:.72;font-size:12px}
+[data-learning-panel] .learn-formula{font:inherit;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;padding:9px 12px;border-left:2px solid currentColor;background:rgba(128,128,128,.08);max-width:100%;box-sizing:border-box}
+[data-learning-panel] details{margin:8px 0}
+[data-learning-panel] details>summary{cursor:pointer;opacity:.9}
+[data-learning-panel] .learn-section{margin:22px 0 0;max-width:110ch}
+[data-learning-panel] .learn-section>h3{margin-bottom:9px;font-size:15px;line-height:1.5}
+[data-learning-panel] h4{font-size:13px;font-weight:600;margin:14px 0 6px}
+[data-learning-panel] .learn-goal{font-size:14px;line-height:1.85;margin-bottom:10px}
+[data-learning-panel] .learn-state{display:inline-block;margin:3px 0 0;padding:2px 9px;border-radius:6px;color:var(--muted);background:var(--panel-2)}
+[data-learning-panel] .learn-state[data-learning-state="returned"]{color:var(--accent)}
+[data-learning-panel] .learn-state[data-learning-state="failed"]{color:var(--danger)}
+[data-learning-panel] .learn-steps{margin:4px 0;padding-left:25px}
+[data-learning-panel] .learn-steps>li{padding-left:4px;margin:8px 0}
+[data-learning-panel] .learn-steps>li::marker{color:var(--accent);font-weight:600}
+[data-learning-panel] .learn-list>li{margin:7px 0}
+[data-learning-panel] .learn-example{padding:16px 18px;border-radius:12px;background:var(--panel-2);box-sizing:border-box}
+[data-learning-panel] .learn-example>h3{color:var(--accent)}
+[data-learning-panel] .learn-example-label{color:var(--muted);font-size:12px}
+[data-learning-panel] .learn-current-result{font-weight:500}
+[data-learning-panel] .learn-caution{font-size:12px;color:var(--muted)}
+[data-learning-panel] .learn-error{padding:10px 12px;margin-top:12px;border-left:1px solid var(--danger);background:var(--panel-2);border-radius:0 8px 8px 0}
+[data-learning-panel] .learn-error strong{color:var(--danger)}
+[data-learning-panel] .learn-fold{margin:18px 0 0;border-top:1px solid var(--line-subtle,var(--border))}
+[data-learning-panel] .learn-fold>summary{padding:10px 0;min-height:38px;box-sizing:border-box;font-size:13px;font-weight:500;color:var(--muted);opacity:1}
+[data-learning-panel] .learn-fold-body{padding:0 0 8px}
+[data-learning-panel] :is(.learn-fold>summary,a):focus-visible{outline:2px solid var(--accent,currentColor);outline-offset:3px;border-radius:3px}
+[data-learning-panel] a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+[data-learning-panel] .learn-facts{font-size:12px}
+[data-learning-panel] .learn-fact{border-bottom-color:var(--line-subtle,var(--border))}
+@media(max-width:680px){[data-learning-panel] .learn-fact{grid-template-columns:1fr}[data-learning-panel]>summary .learn-summary{display:block;padding-left:14px}[data-learning-panel]>[data-learning-body]{padding:0 10px 12px}}
+@media(max-width:680px){[data-learning-panel] .learn-example{padding:12px}[data-learning-panel] .learn-section{margin-top:18px}}
+@container learning (max-width:440px){[data-learning-panel] .learn-fact{grid-template-columns:1fr}}
+[data-learning-panel] .learn-calculation-step{margin:18px 0 24px}
+[data-learning-panel] .learn-calculation-step>h4{font-size:14px;margin:0 0 6px}
+[data-learning-panel] .learn-data{font:12px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;margin:4px 0;max-height:24rem;overflow:auto;max-width:100%}
+[data-learning-panel] .learn-formula{border-left:0;border:1px solid var(--line-subtle,var(--border));overflow-wrap:anywhere}
+[data-learning-panel] :is(.learn-trace-more,.learn-trace-export){font:inherit;color:var(--text);background:var(--panel-2);border:1px solid var(--border);border-radius:6px;padding:7px 12px;min-height:36px;cursor:pointer;margin:8px 8px 0 0}
+[data-learning-panel] :is(.learn-trace-more,.learn-trace-export):hover{border-color:var(--accent)}
+[data-learning-panel] :is(button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[data-learning-panel] .learn-step-detail>summary{min-height:36px;line-height:1.6;font-size:14px;font-weight:500;cursor:pointer;padding:6px 0;box-sizing:border-box}
+[data-learning-panel] .learn-calculation-step:has(>.learn-step-detail){margin:6px 0;border-bottom:1px solid var(--line-subtle,var(--border))}
+[data-learning-panel] .learn-calculation-step:has(>.learn-step-detail:not([open]))>[data-copy-recorded-step]{display:none}
+[data-learning-panel] .learn-trace-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+[data-learning-panel] .learn-trace-nav[hidden]{display:none}
+[data-learning-panel] .learn-trace-nav .learn-trace-more{margin:0}
+[data-learning-panel] .learn-trace-nav>span{font-size:12px;color:var(--muted)}
+[data-learning-panel] .learn-trace-more:disabled{opacity:.45;cursor:default}

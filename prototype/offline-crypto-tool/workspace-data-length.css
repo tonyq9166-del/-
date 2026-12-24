@@ -1,0 +1,5 @@
+/* Keep the existing footer/actions; length units may wrap on small screens. */
+.tool-page .field-toolbar { flex-wrap: wrap; min-width: 0; }
+.tool-page .wp-field-inspection { white-space: normal; overflow-wrap: anywhere; min-width: 0; max-width: 100%; line-height: 1.55; }
+.tool-page .field-toolbar .wp-field-inspection { flex: 1 1 0; min-width: 0; }
+.tool-page .field-toolbar .byte-count[hidden] { display: none !important; }

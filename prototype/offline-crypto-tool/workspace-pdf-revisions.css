@@ -1,0 +1,19 @@
+.pdf-revision-evidence { margin: 12px 0; }
+.pdf-revision-evidence > summary { cursor: pointer; }
+.pdf-revision-evidence > details { margin: 8px 0; }
+.pdf-revision-evidence p { color: var(--muted); line-height: 1.65; }
+.pdf-revision-table-scroll { overflow-x: auto; margin: 8px 0; }
+.pdf-revision-table-scroll table { min-width: 540px; }
+.pdf-revision-table-scroll td:nth-child(1),
+.pdf-revision-table-scroll td:nth-child(4),
+.pdf-revision-table-scroll td:nth-child(5) { white-space: nowrap; }
+.pdf-revision-evidence [data-pdf-authentication] table { min-width: 0; width: 100%; table-layout: fixed; }
+.pdf-revision-evidence [data-pdf-authentication] th:first-child,
+.pdf-revision-evidence [data-pdf-authentication] td:first-child { width: 30%; white-space: normal; overflow-wrap: anywhere; }
+.pdf-revision-evidence [data-pdf-authentication] td { overflow-wrap: anywhere; }
+.pdf-password-options { margin-top: 12px; }
+.pdf-password-options > summary { color: var(--muted); cursor: pointer; }
+.pdf-password-options > .field { margin-top: 10px; max-width: 420px; }
+.pdf-recipient-options { margin-top: 12px; }
+.pdf-recipient-options > summary { color: var(--muted); cursor: pointer; }
+.pdf-recipient-options > .field { margin-top: 12px; }

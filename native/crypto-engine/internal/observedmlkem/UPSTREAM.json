@@ -1,0 +1,15 @@
+{
+  "source": "Go go1.26.8 src/crypto/internal/fips140/mlkem",
+  "url": "https://github.com/golang/go/tree/go1.26.8/src/crypto/internal/fips140/mlkem",
+  "normalizedLfSha256": {
+    "mlkem768.go": "03c5f6deebc67d64dc912e5a0e950711e2f149ad9e49352903eb41a13945ed3d",
+    "mlkem1024.go": "c312f9b86cdbd2cacf0cbf76f77852fe15460288c13a4726621dee4630e2d0a9",
+    "field.go": "2ef607225e367008c7eb5e4567ca8026fd39321c609d2aa95ce46998042c94a1"
+  },
+  "changes": [
+    "Public crypto/sha3 and crypto/subtle imports; binary.LittleEndian replaces internal byteorder",
+    "Fresh entropy via crypto/rand; Go internal FIPS-module bookkeeping/Cast removed, no FIPS-module certification claim",
+    "Request-owned actual sampled observer hooks; no second teaching computation",
+    "Used only for explicit learningTrace requests, normal requests keep Go crypto/mlkem"
+  ]
+}

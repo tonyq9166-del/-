@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "commands": [
+    "selfTest", "engineCapabilities", "mlkemGenerate", "mlkemEncapsulate", "mlkemDecapsulate",
+    "zucCrypt", "zucMac", "zucAuthSeal", "zucAuthOpen",
+    "sm9GenerateMaster", "sm9GenerateUser", "sm9Sign", "sm9Verify", "sm9Encrypt", "sm9Decrypt", "sm9Wrap", "sm9Unwrap", "sm9Agreement",
+    "sm2Agreement", "pkcs7Sign", "pkcs7Verify", "sm2AuthSeal", "sm2AuthOpen", "pqcInspect", "sm2CollaborativeDemo", "ocspVerify"
+  ],
+  "commandScopes": {
+    "commands": "Existing public HTTP allow-list; desktop-only additions do not expand it.",
+    "desktopCommands": "Exact bundled desktop native-engine allow-list and isolated UI test transport. Native command-specific validation remains required."
+  },
+  "desktopCommands": [
+    "selfTest", "engineCapabilities", "mlkemGenerate", "mlkemEncapsulate", "mlkemDecapsulate",
+    "zucCrypt", "zucMac", "zucAuthSeal", "zucAuthOpen",
+    "sm9GenerateMaster", "sm9GenerateUser", "sm9Sign", "sm9Verify", "sm9Encrypt", "sm9Decrypt", "sm9Wrap", "sm9Unwrap", "sm9Agreement",
+    "sm2Agreement", "pkcs7Sign", "pkcs7Verify", "cmsEnvelopedDecrypt", "datagramPremasterDecrypt", "datagramAgreement",
+    "sm2AuthSeal", "sm2AuthOpen", "pqcInspect", "pqcGenerate", "pqcSign", "pqcVerify", "standardContainer2026", "timestampVerify2025", "sm2CollaborativeDemo", "ocspVerify"
+  ],
+  "fields": {
+    "strings": ["command", "parameterSet", "publicKey", "purpose", "key", "hashKey", "tagKey", "aad", "iv", "input", "identity", "masterPrivate", "masterPublic", "userPrivate", "peerUserPrivate", "peerIdentity", "certificate", "issuerCertificate", "privateKey", "signature", "ciphertext", "capsule", "verificationTime"],
+    "booleans": ["detached", "messageConfirmed"],
+    "integers": { "length": [0, 65536], "tagSize": [0, 128] }
+  },
+  "nativeInputSemantics": {
+    "revision": 1,
+    "oneJsonObjectOnly": true,
+    "caseSensitiveFields": true,
+    "rejectDuplicateFields": true,
+    "rejectUnknownFields": true,
+    "rejectNullFields": true,
+    "maximumRequestBytes": 67108864,
+    "emptyMessageCommands": ["pkcs7Sign", "pkcs7Verify", "sm9Sign", "sm9Verify", "zucCrypt", "zucMac"],
+    "emptyMessagePresence": "Explicit input string (including empty), or messageConfirmed=true; nonempty input remains backwards compatible",
+    "messageEncoding": "Canonical padded Base64; message bytes, including whitespace and BOM, are not normalized",
+    "pkcs7VerifyInputRequiredWhen": "detached=true; attached content is read from the signature container",
+    "sm9ContainerVerifyExternalContent": "parameterSet=sm9-signed-2026 retains messageConfirmed as its external-content selector",
+    "sm9KeyGenerationPurposes": ["", "sign", "encrypt", "agreement"],
+    "sm9OmittedPurpose": "encrypt (legacy default retained only for master/user key generation)",
+    "scope": "Message decoding and native request envelope only; other commands keep their command-specific key, identity, size and algorithm checks"
+  },
+  "zucAuthenticated": {
+    "commands": ["zucAuthSeal", "zucAuthOpen"],
+    "modes": ["GXM", "MUR"],
+    "keyBytes": 16,
+    "hashKeyBytes": 16,
+    "murTagKeyBytes": 16,
+    "ivBytes": 16,
+    "tagSizeBytes": [8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "input": "base64 bytes; seal=plaintext, open=ciphertext||tag",
+    "aadMayBeEmpty": true,
+    "plaintextMayBeEmpty": true,
+    "failureReturnsData": false,
+    "capabilityContract": "zuc-128-gxm-mur-byte-aligned-v1"
+  }
+}

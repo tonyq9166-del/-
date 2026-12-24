@@ -1,0 +1,34 @@
+/* RFC7914 scrypt/Salsa20/8 with bounded ROMix and explicit PBES2 parameters. */
+(function(scope){
+'use strict';const C=scope.WorkspaceCertificateConversion,B=scope.WorkspaceKeyDer,OID='1.3.6.1.4.1.11591.4.11';
+const check=(x,m)=>{if(!x)throw Error(m);},enc=new TextEncoder(),rot=(a,n)=>(a<<n)|(a>>>(32-n));
+// Keep runtime failures distinct from a wrong password or malformed container.
+function exact(value,length,label){check(value instanceof Uint8Array&&value.length===length,label+'返回类型或长度错误。');return new Uint8Array(value);}
+function passBytes(password){
+ check(typeof password==='string'&&password.length<=1024,'scrypt口令须为最多1024个字符，保留空格。');
+ for(let i=0;i<password.length;i++){const x=password.charCodeAt(i);if(x>=0xd800&&x<=0xdbff){const y=password.charCodeAt(++i);check(y>=0xdc00&&y<=0xdfff,'口令含未配对Unicode代理项，未替换原文。');}else check(x<0xdc00||x>0xdfff,'口令含未配对Unicode代理项，未替换原文。');}
+ return enc.encode(password);
+}
+function salsa(block,scratch){scratch.set(block);const x=scratch;for(let round=0;round<8;round+=2){
+ for(let i=0;i<4;i++){const a=i*5,b=(a+4)&15,c=(a+8)&15,d=(a+12)&15;x[b]^=rot((x[a]+x[d])|0,7);x[c]^=rot((x[b]+x[a])|0,9);x[d]^=rot((x[c]+x[b])|0,13);x[a]^=rot((x[d]+x[c])|0,18);}
+ for(let i=0;i<4;i++){const a=i*5,b=i*4+(i+1)%4,c=i*4+(i+2)%4,d=i*4+(i+3)%4;x[b]^=rot((x[a]+x[d])|0,7);x[c]^=rot((x[b]+x[a])|0,9);x[d]^=rot((x[c]+x[b])|0,13);x[a]^=rot((x[d]+x[c])|0,18);}
+}for(let i=0;i<16;i++)block[i]=(block[i]+x[i])>>>0;}
+function blockMix(input,out,r,block,scratch){block.set(input.subarray(input.length-16));for(let i=0;i<2*r;i++){for(let j=0;j<16;j++)block[j]^=input[16*i+j];salsa(block,scratch);out.set(block,16*((i&1)?r+(i>>>1):i>>>1));}}
+function active(options){if(options.cancelled?.()){const e=Error('scrypt转换已取消。');e.name='AbortError';throw e;}}
+async function derive(password,salt,N,r,p,length,b,options={}){check(password instanceof Uint8Array&&password.length<=4096&&salt instanceof Uint8Array&&salt.length<=64,'scrypt口令/盐超限。');check([N,r,p,length].every(Number.isSafeInteger)&&N>1&&(N&(N-1))===0&&N<=65536&&r>=1&&r<=32&&p>=1&&p<=8&&N*r*128<=64*1048576&&N*r*p<=2097152&&length>=1&&length<=64,'scrypt参数不合法或超出64 MiB内存/计算预算。');check(r!==1||N<65536,'scrypt在r=1时要求N<65536（RFC7914）；未修改参数。');active(options);
+ // Both PBKDF2 calls must use the same password snapshot across ROMix yields.
+ password=new Uint8Array(password);salt=new Uint8Array(salt);let input;
+ try{const first=await b.pbkdf2(password,salt,1,128*r*p,'SHA-256');try{input=exact(first,128*r*p,'PBKDF2');}finally{if(first instanceof Uint8Array)first.fill(0);}active(options);}
+ catch(e){password.fill(0);salt.fill(0);input?.fill(0);throw e;}const view=new DataView(input.buffer,input.byteOffset,input.byteLength),words=32*r,V=new Uint32Array(N*words);let x=new Uint32Array(words),y=new Uint32Array(words);const block=new Uint32Array(16),scratch=new Uint32Array(16);
+ try{for(let part=0;part<p;part++){for(let j=0;j<words;j++)x[j]=view.getUint32((part*words+j)*4,true);for(let i=0;i<N;i++){if(i%128===0){active(options);await new Promise(r=>setTimeout(r,0));}V.set(x,i*words);blockMix(x,y,r,block,scratch);[x,y]=[y,x];}for(let i=0;i<N;i++){if(i%128===0){active(options);await new Promise(r=>setTimeout(r,0));}const index=(x[words-16]&(N-1))*words;for(let j=0;j<words;j++)x[j]^=V[index+j];blockMix(x,y,r,block,scratch);[x,y]=[y,x];}for(let j=0;j<words;j++)view.setUint32((part*words+j)*4,x[j],true);}active(options);const second=await b.pbkdf2(password,input,1,length,'SHA-256');let result;try{result=exact(second,length,'PBKDF2');}finally{if(second instanceof Uint8Array)second.fill(0);}try{active(options);return result;}catch(e){result.fill(0);throw e;}}finally{password.fill(0);salt.fill(0);input.fill(0);V.fill(0);x.fill(0);y.fill(0);block.fill(0);scratch.fill(0);}
+}
+function matches(der){const d=C.describe(der),p=d.algorithm?.param;return d.kind==='encrypted-private-key'&&d.algorithm.oid===C.O.pbes2&&p?.children[0]?.children[0]?.tag===6&&B.fromDer(new Uint8Array(p.children[0].children[0].raw)).value===OID;}
+const n=node=>{check(node?.tag===2&&node.value.length<=4&&!(node.value[0]&128),'scrypt整数参数错误。');return node.value.reduce((n,b)=>n*256+b,0);};
+async function open(der,password,b,options={}){active(options);check(der instanceof Uint8Array&&der.length<=C.MAX,'scrypt密钥输入类型或长度错误。');der=new Uint8Array(der);const pass=passBytes(password);check(typeof password==='string'&&password.length<=1024&&matches(der),'需要scrypt保护的PKCS#8。');const d=C.describe(der),p=d.algorithm.param;check(p.tag===48&&p.children.length===2,'PBES2参数错误。');const [kdf,cipher]=p.children;check(kdf.tag===48&&cipher.tag===48&&cipher.children.length===2&&cipher.children[0]?.tag===6,'scrypt KDF/加密参数结构错误。');const k=kdf.children;check(k.length===2&&k[1].tag===48,'scrypt KDF参数错误。');const a=k[1].children;check((a.length===4||a.length===5)&&a[0].tag===4&&a[0].value.length<=64,'scrypt盐/参数数量错误。');const algorithm=B.fromDer(new Uint8Array(cipher.children[0].raw)).value,length={[C.O.aes128]:16,[C.O.aes192]:24,[C.O.aes256]:32}[algorithm];check(length&&cipher.children.length===2&&cipher.children[1].tag===4&&cipher.children[1].value.length===16&&(!a[4]||n(a[4])===length),'scrypt仅支持AES-CBC且密钥/IV长度匹配。');check(d.root.children[1].value.length>0&&d.root.children[1].value.length%16===0,'scrypt AES-CBC密文须按16字节对齐。');let key,plain;try{key=await derive(pass,a[0].value,n(a[1]),n(a[2]),n(a[3]),length,b,options);active(options);
+ const encrypted=d.root.children[1].value,out=await b.aesCbc(encrypted,key,cipher.children[1].value,false);active(options);
+ check(out instanceof Uint8Array&&encrypted.length-out.length>=1&&encrypted.length-out.length<=16,'AES-CBC解密返回类型或去填充长度错误。');plain=new Uint8Array(out);
+ check(C.describe(plain).kind==='private-key','scrypt解封不是PKCS#8。');return plain;
+ }catch(e){plain?.fill(0);throw e;}finally{pass.fill(0);key?.fill(0);}}
+async function seal(der,password,b,options={}){active(options);const pass=passBytes(password);check(typeof password==='string'&&password.length>0&&password.length<=1024,'scrypt输出需要非空口令。');const N=options.N??16384,r=options.r??8,p=options.p??1,salt=exact(b.random(16),16,'随机盐'),iv=exact(b.random(16),16,'随机IV'),plain=C.toPkcs8(der);let key;try{key=await derive(pass,salt,N,r,p,32,b,options);active(options);const ciphertext=exact(await b.aesCbc(plain,key,iv,true),(Math.floor(plain.length/16)+1)*16,'AES-CBC加密'),seq=(...children)=>({type:'SEQUENCE',children}),oid=value=>({type:'OID',value}),integer=value=>({type:'INTEGER',value:String(value)}),oct=a=>({type:'OCTET STRING',value:C.hex(a)});active(options);return B.build(seq(seq(oid(C.O.pbes2),seq(seq(oid(OID),seq(oct(salt),integer(N),integer(r),integer(p),integer(32))),seq(oid(C.O.aes256),oct(iv)))),oct(ciphertext)));}finally{pass.fill(0);key?.fill(0);plain.fill(0);}}
+scope.WorkspaceScryptKeyProtection=Object.freeze({derive,matches,open,seal,OID});
+})(globalThis);

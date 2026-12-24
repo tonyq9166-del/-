@@ -1,0 +1,7 @@
+/* Keep feedback local to the existing derived-key forms. */
+.parameter-tools-page .field { min-width:0; }
+.parameter-tools-page .field-help { overflow-wrap:anywhere; max-height:4.8em; overflow-y:auto; }
+.parameter-tools-page .operation-status { overflow-wrap:anywhere; max-height:4.8em; overflow-y:auto; }
+.parameter-tools-page [hidden] { display:none !important; }
+.parameter-tools-page [data-field-id="pkcs12Purpose"] select { max-width:100%; }
+.parameter-tools-page input[readonly] { opacity:.8; }

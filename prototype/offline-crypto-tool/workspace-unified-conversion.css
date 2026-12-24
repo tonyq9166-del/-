@@ -1,0 +1,14 @@
+/* Uses existing theme tokens; applies only inside the conversion workspace. */
+.wp-conversion-recovery .uc-panel{display:grid;gap:16px;border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.wp-conversion-recovery .uc-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.wp-conversion-recovery .uc-heading strong{font-size:1.06rem}
+.wp-conversion-recovery .uc-heading span{font-size:.86rem;color:var(--muted)}
+.wp-conversion-recovery .uc-panel details{border-top:1px solid var(--line);padding-top:12px;min-width:0}
+.wp-conversion-recovery .uc-panel summary{cursor:pointer;font-weight:600;line-height:1.6;min-height:28px}
+.wp-conversion-recovery .uc-panel details[open]>:not(summary){margin-top:12px}
+.wp-conversion-recovery .uc-panel label.uc-check{display:flex;align-items:center;gap:9px;line-height:1.6}
+.wp-conversion-recovery .uc-check input[type=checkbox]{width:auto;margin:0;flex:none}
+.wp-conversion-recovery .uc-summary{padding:12px;border-inline-start:3px solid var(--accent);background:var(--panel-2);overflow-wrap:anywhere}
+.wp-conversion-recovery .cr-file>span{flex:1;min-width:160px;overflow-wrap:anywhere}
+.wp-conversion-recovery .uc-panel select:focus-visible,.wp-conversion-recovery .uc-panel summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){.wp-conversion-recovery .uc-panel{padding:12px;gap:14px}.wp-conversion-recovery .uc-heading{display:grid}.wp-conversion-recovery .uc-panel .cr-grid{grid-template-columns:minmax(0,1fr)}}

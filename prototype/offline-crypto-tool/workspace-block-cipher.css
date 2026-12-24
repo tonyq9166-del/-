@@ -1,0 +1,55 @@
+/* Deliberately scoped: do not change banners, spacing or help on other pages. */
+.tool-page[data-tool-id="block-cipher"] .bc-details {
+  min-width: 0;
+  margin: 4px 0 10px;
+  font-size: 12px;
+}
+.tool-page[data-tool-id="block-cipher"] .bc-details > summary {
+  cursor: pointer;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.tool-page[data-tool-id="block-cipher"] .bc-detail-body {
+  max-height: 190px;
+  overflow: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 0;
+  min-width: 0;
+}
+.tool-page[data-tool-id="block-cipher"] .bc-rule {
+  flex: 1 0 100%;
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.tool-page[data-tool-id="block-cipher"] .bc-detail-body .tool-option {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 220px;
+}
+.tool-page[data-tool-id="block-cipher"] .bc-detail-body select {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.tool-page[data-tool-id="block-cipher"] .bc-result-note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.tool-page[data-tool-id="block-cipher"] .field-help {
+  overflow-wrap: anywhere;
+  max-height: 4.8em;
+  overflow-y: auto;
+}
+.tool-page[data-tool-id="block-cipher"] [hidden] { display: none !important; }
+
+.tool-page[data-tool-id="block-cipher"] .field { min-width: 0; }

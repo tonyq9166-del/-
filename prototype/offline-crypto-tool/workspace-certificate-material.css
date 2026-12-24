@@ -1,0 +1,45 @@
+.cert-format-tool .cert-material-selection { display: grid; gap: 12px; margin-top: 12px; min-width: 0; }
+.cert-format-tool .cert-material-selection p { margin: 0; }
+.cert-format-tool .cert-material-selection label { display: grid; gap: 8px; min-width: 0; }
+.cert-format-tool .cert-material-selection select { width: 100%; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.cert-format-tool .cert-material-selection button { justify-self: start; }
+.cert-format-tool .cert-chain-node { align-items: flex-start; gap: 8px; }
+.cert-format-tool .cert-chain-node strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cert-format-tool .cert-chain-node .table-tag { flex: 0 0 auto; white-space: nowrap; }
+.cert-format-tool .cert-chain-boundary { margin-top: 16px; color: var(--muted); font-size: 13px; }
+.cert-format-tool .cert-chain-boundary p { margin: 8px 0 0; line-height: 1.6; }
+.cert-format-tool .cert-analysis-field { flex: none; }
+.cert-format-tool .cert-analysis-output { min-height: 0; flex: none; }
+.cert-format-tool .cert-chain-results { container: cert-chain / inline-size; min-width: 0; }
+.cert-format-tool .cert-chain-signatures { table-layout: fixed; width: 100%; }
+.cert-format-tool .cert-chain-signatures :is(th,td) { overflow-wrap: anywhere; white-space: normal; vertical-align: top; }
+.cert-format-tool .cert-chain-signatures th:nth-child(2) { width: 108px; }
+.cert-format-tool .cert-chain-signatures th:nth-child(3) { width: 116px; }
+.cert-format-tool .cert-chain-entry { position: relative; display: grid; gap: 4px; min-width: 0; padding-inline-start: calc(var(--cert-depth, 0) * 16px); }
+.cert-format-tool .cert-chain-depth-0 { --cert-depth: 0; }
+.cert-format-tool .cert-chain-depth-1 { --cert-depth: 1; }
+.cert-format-tool .cert-chain-depth-2 { --cert-depth: 2; }
+.cert-format-tool .cert-chain-depth-3 { --cert-depth: 3; }
+.cert-format-tool .cert-chain-depth-4 { --cert-depth: 4; }
+.cert-format-tool .cert-chain-depth-5 { --cert-depth: 5; }
+.cert-format-tool .cert-chain-entry > strong { color: var(--text); font-size: inherit; font-weight: 600; }
+.cert-format-tool .cert-chain-child::before { content: ""; position: absolute; inset-inline-start: calc((var(--cert-depth) - 1) * 16px + 2px); top: -12px; width: 8px; height: 24px; border-inline-start: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cert-format-tool .cert-chain-name { color: var(--text); overflow-wrap: anywhere; line-height: 1.65; }
+.cert-format-tool .cert-chain-source { color: var(--muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.cert-format-tool .cert-chain-issue { color: var(--status-error, var(--danger)); line-height: 1.6; overflow-wrap: anywhere; }
+.cert-format-tool .cert-chain-group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin: 20px 0 8px; }
+.cert-format-tool .cert-chain-group-heading:first-child { margin-top: 0; }
+.cert-format-tool .cert-chain-missing .cert-chain-entry > strong { color: var(--status-error, var(--danger)); }
+html body .cert-format-tool .cert-chain-signatures .cert-chain-status { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; white-space: normal; }
+html body .cert-format-tool .cert-chain-signatures .cert-chain-status::before { flex: 0 0 16px; margin: 3px 0 0; }
+.cert-format-tool .cert-chain-status > span { min-width: 0; overflow-wrap: anywhere; }
+@container cert-chain (max-width: 540px) {
+  .cert-format-tool .cert-chain-signatures thead { display: none; }
+  .cert-format-tool .cert-chain-signatures :is(tbody,tr,td) { display: block; width: auto; }
+  .cert-format-tool .cert-chain-signatures tr { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .cert-format-tool .cert-chain-signatures td:first-child { grid-column: 1 / -1; }
+  .cert-format-tool .cert-chain-signatures td:not(:first-child)::before { display: block; margin-bottom: 4px; color: var(--muted); font-size: 12px; }
+  .cert-format-tool .cert-chain-signatures td:nth-child(2)::before { content: "签名"; }
+  .cert-format-tool .cert-chain-signatures td:nth-child(3)::before { content: "基本约束"; }
+  .cert-format-tool .cert-chain-signatures td + td { border-inline-start: 0; }
+}

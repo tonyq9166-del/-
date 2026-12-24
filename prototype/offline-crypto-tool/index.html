@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>商用密码工具箱</title><link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css?v=20261024-detail1">
+<link rel="stylesheet" href="./ui-refinements.css?v=20261023-completion2">
+<link rel="stylesheet" href="./workspace-productivity.css?v=20261024-audit1">
+<link rel="stylesheet" href="./workspace-workflows.css?v=20260911-v2">
+<link rel="stylesheet" href="./workspace-data-assist.css?v=20260911-v3">
+<link rel="stylesheet" href="./workspace-file-tools.css?v=20260911-v4">
+<link rel="stylesheet" href="./workspace-operation-productivity.css?v=20261023-completion2">
+<link rel="stylesheet" href="./workspace-heavy-tools.css?v=20260911-v7">
+<link rel="stylesheet" href="./workspace-operation-status.css?v=20260912-accuracy1">
+<link rel="stylesheet" href="./workspace-runtime-ui.css?v=20261023-learning-status1">
+<link rel="stylesheet" href="./workspace-extended-tools.css?v=20261024-software1">
+<link rel="stylesheet" href="./workspace-conversion-recovery-ui.css?v=20260925-scale1">
+<link rel="stylesheet" href="./workspace-asn1-builder.css?v=20260915-digested1">
+<link rel="stylesheet" href="./workspace-unified-conversion.css?v=20260914-delivery1">
+<link rel="stylesheet" href="./workspace-navigation.css?v=20260914-navigation1">
+<link rel="stylesheet" href="./workspace-protocol-facts.css?v=20260925-ike-simple1">
+<link rel="stylesheet" href="./workspace-data-length.css?v=20260914-length2">
+<link rel="stylesheet" href="./workspace-evidence-workflows.css?v=20260925-guided1">
+<link rel="stylesheet" href="./workspace-code-analysis.css?v=20261023-title1">
+<link rel="stylesheet" href="./workspace-selected-theme.css?v=20260915-selected1">
+<link rel="stylesheet" href="./workspace-block-cipher.css?v=20260917-fix1">
+<link rel="stylesheet" href="./workspace-crypto-contracts.css?v=20260917-contract1">
+<link rel="stylesheet" href="./workspace-parameter-tools.css?v=20260917-params1">
+<link rel="stylesheet" href="./workspace-decrypt-interop.css?v=20260917-decrypt2">
+<link rel="stylesheet" href="./workspace-learning.css?v=20261023-learning-status1">
+<link rel="stylesheet" href="./workspace-product-polish.css?v=20261023-completion2">
+<link rel="stylesheet" href="./workspace-session-walkthrough.css?v=20260926-session-guide1">
+<link rel="stylesheet" href="./workspace-compact-fields.css?v=20261008-product-review1">
+<link rel="stylesheet" href="./workspace-session.css?v=20261023-ui2">
+<link rel="stylesheet" href="./workspace-file-operations.css?v=20261026-p7-material1">
+<link rel="stylesheet" href="./workspace-certificate-material.css?v=20261026-chain-hierarchy1">
+<link rel="stylesheet" href="./workspace-unified-flow.css?v=20261106-usb-columns1">
+<link rel="stylesheet" href="./workspace-product-theme.css?v=20261024-detail1">
+<link rel="stylesheet" href="./workspace-cms-results.css?v=20261026-har-deep1">
+<link rel="stylesheet" href="./workspace-zoom.css?v=20261023-completion2">
+<link rel="stylesheet" href="./workspace-crypto-material-diagnostics.css?v=20261023-completion2">
+<link rel="stylesheet" href="./workspace-pdf-revisions.css?v=20261024-formal1">
+<link rel="stylesheet" href="./workspace-tls-session-transfer.css?v=20261023-completion2">
+<link rel="stylesheet" href="./workspace-seal-results.css?v=20261024-detail1">
+</head><body data-product-edition="commercial" data-theme="light"><div id="app" class="app-shell">
+<aside class="sidebar" id="sidebar" aria-label="主菜单"><div class="brand"><img class="brand-mark" src="./assets/logo.svg" alt="" aria-hidden="true"><div class="brand-title">商用密码工具箱</div></div><div class="sidebar-body" id="sidebarBody"></div><div class="sidebar-footer"><button class="collapse-button" id="collapseSidebar" type="button" aria-label="隐藏菜单"><span aria-hidden="true">‹‹</span></button></div></aside>
+<button class="expand-button" id="expandSidebar" type="button" aria-label="显示菜单"><span aria-hidden="true">››</span></button><main class="workspace"><header class="topbar"><div class="tab-navigation" id="tabNavigation"><div class="tabs" id="tabs" role="tablist" aria-label="已打开页面"></div><button class="more-tabs" id="moreTabs" type="button" hidden>更多</button></div><button class="ui-scale-button" id="uiScaleButton" type="button" popovertarget="uiScalePopover" aria-haspopup="dialog" aria-controls="uiScalePopover" aria-expanded="false" aria-label="界面缩放 100%" title="界面缩放 100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M7.5 10.5h6M10.5 7.5v6"/></svg></button><select class="theme-select" id="themeSelect" aria-label="主题选择"><option value="dark-blue">暗蓝</option><option value="light">浅色</option><option value="green">墨绿</option><option value="contrast">高对比</option><option value="graphite">石墨</option><option value="steel">钢灰</option><option value="midnight">午夜</option><option value="teal">青蓝</option><option value="amber">琥珀</option><option value="plum">梅紫</option></select></header><div class="tab-menu" id="tabOverflow" hidden></div><div class="context-menu" id="tabContextMenu" hidden></div><section class="content" id="content" aria-label="当前工具"></section><div class="workspace-operation-status" id="workspaceOperationStatus" hidden>
+  <div role="status" aria-live="polite" aria-atomic="true"><strong id="workspaceOperationLabel"></strong><span id="workspaceOperationMessage"></span></div>
+  <button id="workspaceOperationDismiss" type="button" aria-label="关闭操作提示">关闭</button>
+</div></main></div>
+<div class="ui-scale-popover" id="uiScalePopover" popover="auto" role="dialog" aria-label="界面缩放"><div class="ui-scale-heading"><label for="uiScaleRange">界面缩放</label><output id="uiScaleValue" for="uiScaleRange">100%</output></div><input id="uiScaleRange" type="range" min="80" max="200" step="5" value="100" aria-valuetext="100%" autofocus><div class="ui-scale-limits" aria-hidden="true"><span>80%</span><span>200%</span></div></div>
+<script src="./workspace-session-registry.js?v=20261023-learning-status1"></script>
+<script src="./workspace-diagnostics.js?v=20260929-runtime1"></script>
+<script src="./workspace-ui-preferences.js?v=20261023-completion2"></script>
+<script src="./vendor/forge.min.js?v=1.4.0-pss-zero1"></script>
+<script src="./crypto-compat.js?v=20260910"></script>
+<script src="./ccm.js?v=20261023-learning-status1"></script>
+<script src="./capability-workbench.js?v=20261024-review-fix2"></script>
+<script src="./cipher-inspector.js?v=20260910-lab1"></script>
+<script src="./workspace-cssh.js?v=20261010-cssh1"></script>
+<script src="./workspace-recipe-core.js?v=20261023-completion2"></script>
+<script src="./workspace-extended-tools-ui.js?v=20261027-recipe-publication1"></script>
+<script src="./workspace-standard-container-ui.js?v=20261024-detail1"></script>
+<script src="./tool-extensions.js?v=20261024-review-fix2"></script>
+<script src="./workspace-tls-verification.js?v=20261005-compact-har1"></script>
+<script src="./workspace-assessment-policy.js?v=20261005-compact-har1"></script>
+<script src="./workspace-rsa-execution.js?v=20261024-software1"></script>
+<script src="./workspace-text-material.js?v=20261026-p7-material1"></script>
+<script src="./workspace-sm2-verify-mode.js?v=20261106-auto1"></script>
+<script src="./app.js?v=20261109-sm9-compressed1"></script>
+<script src="./standard-pkcs10.js?v=20260919-verification1"></script>
+<script src="./ui-accessibility.js?v=20260926-ui-polish1"></script>
+<script src="./workspace-navigation-layout.js?v=20261024-software1"></script>
+<script src="./workspace-page-registry.js?v=20260920-navigation3"></script>
+<script src="./workspace-productivity-core.js?v=20261023-tabs4"></script>
+<script src="./workspace-value-inspection.js?v=20261024-detail1"></script>
+<script src="./workspace-material-routing.js?v=20260924-review-b1"></script>
+<script src="./workspace-digest-core.js?v=20261024-software1"></script>
+<script src="./workspace-worker-client.js?v=20261027-sharedresources1"></script>
+<script src="./workspace-heavy-worker-client.js?v=20261027-har-bounds1"></script>
+<script src="./workspace-virtual-list.js?v=20260913-continuity1"></script>
+<script src="./workspace-random-core.js?v=20260912-accuracy1"></script>
+<script src="./workspace-random-full-core.js?v=20260918-nonoverlap1"></script>
+<script src="./workspace-random-gb2026-core.js?v=20261024-remaining1"></script>
+<script src="./workspace-random-batch-core.js?v=20260919-planned-workflows1"></script>
+<script src="./workspace-asn1-core.js?v=20260918-asn1depth1"></script>
+<script src="./workspace-har-json.js?v=20261106-body-adapt1"></script>
+<script src="./workspace-har-core.js?v=20261027-har-bounds1"></script>
+<script src="./workspace-packet-core.js?v=20261025-research-fixes1"></script>
+<script src="./workspace-search.js?v=20261008-product-review1"></script>
+<script src="./workspace-task-launcher.js?v=20260914-navigation1"></script>
+<script src="./workspace-field-inspector.js?v=20261024-detail1"></script>
+<script src="./workspace-byte-comparison.js?v=20260916-compare1"></script>
+<script src="./workspace-material-context.js?v=20260916-write3"></script>
+<script src="./workspace-transfer.js?v=20260928-material-representation1"></script>
+<script src="./workspace-capture-inventory.js?v=20261026-header-inventory1"></script>
+<script src="./workspace-usb-capture-core.js?v=20261106-login-transport1"></script>
+<script src="./workspace-usb-capture-ui.js?v=20261106-usb-columns1"></script>
+<script src="./workspace-protocol-dispatch.js?v=20260919-dmerge1"></script>
+<script src="./workspace-modbus-protocol.js?v=20260921-protocol-review1"></script>
+<script src="./workspace-sip-protocol.js?v=20260925-udp-media2"></script>
+<script src="./workspace-opcua-protocol.js?v=20260925-traffic-six2"></script>
+<script src="./workspace-video-auth.js?v=20260915-envelope-binding"></script>
+<script src="./workspace-rtsp-protocol.js?v=20260925-traffic-media1"></script>
+<script src="./workspace-sip-media.js?v=20260925-udp-media3"></script>
+<script src="./workspace-integrated-flow.js?v=20261106-usb-overview2"></script>
+<script src="./workspace-file-hash.js?v=20260912-integrated1"></script>
+<script src="./workspace-compare.js?v=20261024-audit1"></script>
+<script src="./workspace-hash-integration.js?v=20261024-software1"></script>
+<script src="./workspace-random-integration.js?v=20261024-remaining1"></script>
+<script src="./workspace-structured-integration.js?v=20261001-har-detail-paging1"></script>
+<script src="./workspace-packet-integration.js?v=20261025-research-fixes1"></script>
+<script src="./workspace-unified-flow-core.js?v=20261026-review-fixes2"></script>
+<script src="./workspace-unified-protocol-ui.js?v=20261106-usb-overview1"></script>
+<script src="./workspace-random-analysis.js?v=20260912-integrated1&amp;rev=20260912-closure1"></script>
+<script src="./workspace-asn1-explorer.js?v=20260918-asn1depth1"></script>
+<script src="./workspace-har-explorer.js?v=20260918-harfacts1"></script>
+<script src="./workspace-packet-explorer.js?v=20260918-packetdepth1"></script>
+<script src="./workspace-operation-status.js?v=20261023-learning-status1"></script>
+<script src="./workspace-runtime-ui.js?v=20261026-review-fixes2"></script>
+<script src="./workspace-certificate-conversion-core.js?v=20261026-p7-material1"></script>
+<script src="./workspace-cms-material.js?v=20261026-p7-material1"></script>
+<script src="./workspace-cms-results-ui.js?v=20261026-p7-material1"></script>
+<script src="./workspace-standard-key-ui.js?v=20261027-sharedresources1"></script>
+<script src="./workspace-pfx-ui.js?v=20261027-sharedresources1"></script>
+<script src="./workspace-conversion-recovery-ui.js?v=20261026-p7-material1"></script>
+<script src="./workspace-asn1-builder.js?v=20260919-planned-workflows1"></script>
+<script src="./workspace-sm2-digested-ui.js?v=20260919-batch-f1"></script>
+<script src="./workspace-asn1-builder-ui.js?v=20261026-p7-material1"></script>
+<script src="./workspace-standard-key-formats.js?v=20260925-deep-combinations1"></script>
+<script src="./workspace-pfx.js?v=20261024-remaining1"></script>
+<script src="./workspace-key-der.js?v=20260925-runtime-repair1"></script>
+<script src="./workspace-additional-key-formats.js?v=20260925-deep-combinations1"></script>
+<script src="./workspace-ppk-argon2.js?v=20260914-ppk1"></script>
+<script src="./workspace-private-key-protection.js?v=20261024-remaining1"></script>
+<script src="./workspace-legacy-key-protection.js?v=20261003-correctness1"></script>
+<script src="./workspace-openssh-protection.js?v=20260919-key-contract1"></script>
+<script src="./workspace-scrypt-key-protection.js?v=20260919-key-contract1"></script>
+<script src="./workspace-protocol-private-material.js?v=20261026-flow-compat2"></script>
+<script src="./workspace-unified-conversion-core.js?v=20260925-deep-combinations1"></script>
+<script src="./workspace-unified-conversion-ui.js?v=20261024-detail1"></script>
+<script src="./workspace-navigation-shortcuts.js?v=20260914-navigation1"></script>
+<script src="./workspace-protocol-evidence.js?v=20261001-protocol-offset1"></script>
+<script src="./workspace-tlcp-verification.js?v=20261024-software1"></script>
+<script src="./workspace-protocol-facts.js?v=20261106-cold-state1"></script>
+<script src="./workspace-signature-verifier.js?v=20261106-sm2-auto1"></script>
+<script src="./workspace-signature-adapters.js?v=20261106-sm2-auto1"></script>
+<script src="./workspace-signature-compat.js?v=20260924-signature-compat1"></script>
+<script src="./workspace-evidence-verify.js?v=20261109-sm9-compressed1"></script>
+<script src="./workspace-tls-session-transfer.js?v=20261024-review-fix2"></script>
+<script src="./workspace-verification-inputs.js?v=20260925-audit-final1"></script>
+  <script src="./workspace-ses-profiles.js?v=20261106-explicit-input1"></script>
+<script src="./workspace-evidence-verify-ui.js?v=20261106-sm2-auto1"></script>
+<script src="./workspace-tls-session-transfer-ui.js?v=20261023-completion2"></script>
+<script src="./workspace-session-walkthrough.js?v=20261010-cssh1"></script>
+<script src="./workspace-session-parameter-guide.js?v=20261010-cssh1"></script>
+<script src="./workspace-session-walkthrough-ui.js?v=20261023-completion2"></script>
+<script src="./workspace-login-correlation-ui.js?v=20261106-login-restore3"></script>
+<script src="./workspace-code-analysis.js?v=20261025-research-fixes1"></script>
+<script src="./workspace-code-ocr.js?v=20260919-batch-f1"></script>
+<script src="./workspace-code-analysis-ui.js?v=20261024-review-fix2"></script>
+<script src="./workspace-zuc-auth.js?v=20261024-software1"></script>
+<script src="./workspace-zuc-stream.js?v=20261024-software1"></script>
+<script src="./workspace-correctness-core.js?v=20260918-cbor1"></script>
+<script src="./workspace-correctness-integration.js?v=20261015-calculation1"></script>
+<script src="./workspace-signature-message-ui.js?v=20261109-sm9-compressed1"></script>
+<script src="./workspace-evidence-policy-core.js?v=20261023-completion2"></script>
+<script src="./workspace-timestamp-verification.js?v=20261024-review-fix2"></script>
+<script src="./workspace-timestamp-verification-ui.js?v=20261024-software1"></script>
+<script src="./workspace-evidence-policy-ui.js?v=20261023-completion2"></script>
+<script src="./workspace-pdf-mac.js?v=20261024-audit1"></script>
+<script src="./workspace-pdf-codecs.js?v=20261024-formal1"></script>
+<script src="./workspace-pdf-revisions-core.js?v=20261024-review-fix2"></script>
+<script src="./workspace-pdf-recipient-materials.js?v=20261024-compat1"></script>
+<script src="./workspace-pdf-revisions-ui.js?v=20261024-review-fix2"></script>
+<script src="./workspace-block-cipher.js?v=20261023-learning-status1"></script>
+<script src="./workspace-crypto-contracts.js?v=20261024-review-fix2"></script>
+<script src="./workspace-action-contracts.js?v=20261109-sm9-output1"></script>
+<script src="./workspace-crypto-contracts-ui.js?v=20261024-detail1"></script>
+<script src="./workspace-asymmetric-contracts.js?v=20261026-p7-material1"></script>
+<script src="./workspace-parameter-tools.js?v=20261024-audit1"></script>
+<script src="./workspace-parameter-tools-ui.js?v=20261015-calculation1"></script>
+<script src="./workspace-schema-feedback.js?v=20260917-schema1"></script>
+<script src="./workspace-sm2-ciphertext-compat.js?v=20261026-p7-material1"></script>
+<script src="./workspace-certificate-format-scope.js?v=20261026-review-fixes2"></script>
+<script src="./workspace-encoding-contracts.js?v=20261003-correctness1"></script>
+<script src="./workspace-representation-ui.js?v=20261026-p7-material1"></script>
+<script src="./workspace-xts-execution.js?v=20261023-learning-status1"></script>
+<script src="./workspace-file-digest-core.js?v=20261025-research-fixes1"></script>
+<script src="./workspace-file-cipher-core.js?v=20261024-review-fix2"></script>
+<script src="./workspace-file-signature-core.js?v=20261109-sm9-compressed1"></script>
+<script src="./workspace-file-bytes.js?v=20261019-v2"></script>
+<script src="./workspace-file-envelope-core.js?v=20261025-research-fixes1"></script>
+<script src="./workspace-file-compare-core.js?v=20261019-v2"></script>
+<script src="./workspace-file-encoding-core.js?v=20261019-v2"></script>
+<script src="./workspace-file-view-core.js?v=20261019-v2"></script>
+<script src="./workspace-file-signature-adapt.js?v=20261109-sm9-compressed1"></script>
+<script src="./workspace-file-cipher-adapt.js?v=20261024-review-fix2"></script>
+<script src="./workspace-file-operations-ui.js?v=20261106-sm2-auto1"></script>
+<script src="./workspace-learning-catalog.js?v=20261106-sm2-auto1"></script>
+<script src="./workspace-learning-calculation.js?v=20261106-sm2-auto1"></script>
+<script src="./workspace-learning-core.js?v=20261109-sm2-za1"></script>
+<script src="./workspace-learning-structured.js?v=20261015-calculation1"></script>
+<script src="./workspace-learning-runtime.js?v=20261109-format-publication1"></script>
+<script src="./workspace-learning-examples.js?v=20261023-completion2"></script>
+<script src="./workspace-learning-ui.js?v=20261024-detail1"></script>
+<script src="./workspace-operation-productivity.js?v=20261024-audit1"></script>
+<script src="./workspace-operation-productivity-ui.js?v=20261024-audit1"></script>
+<script src="./workspace-certificate-tools-ui.js?v=20261023-completion2"></script>
+<script src="./workspace-certificate-roles.js?v=20260929-role1"></script>
+<script src="./workspace-har-runtime.js?v=20261106-body-adapt1"></script>
+<script src="./workspace-har-pairing-compat.js?v=20261026-har-deep1"></script>
+<script src="./workspace-har-cms-compat.js?v=20261026-har-deep1"></script>
+<script src="./workspace-stream-evidence.js?v=20261027-ukey-log-boundary1"></script>
+<script src="./workspace-crypto-material-diagnostics.js?v=20261109-sm9-compressed1"></script>
+<script src="./workspace-session-codec.js?v=20261026-review-fixes3"></script>
+<script src="./workspace-session-ui.js?v=20261026-review-fixes2"></script>
+<script src="./workspace-engine-diagnostics.js?v=20261023-completion2"></script>
+<script src="./workspace-asset-inventory.js?v=20261024-software1"></script>
+<script src="./workspace-asset-inventory-ui.js?v=20261024-detail1"></script>
+<script src="./workspace-datagram-tls-core.js?v=20261024-audit1"></script>
+<script src="./workspace-datagram-tls-handshake.js?v=20261024-audit1"></script>
+<script src="./workspace-datagram-tls-ui.js?v=20261026-review-fixes2"></script>
+<script src="./workspace-tls-private-recovery.js?v=20261024-audit1"></script>
+<script src="./workspace-tls-private-recovery-ui.js?v=20261026-review-fixes2"></script>
+<script src="./workspace-input-convenience.js?v=20261024-audit1"></script>
+<script src="./release-integrity.js?v=20261026-review-fixes2"></script>
+</body></html>

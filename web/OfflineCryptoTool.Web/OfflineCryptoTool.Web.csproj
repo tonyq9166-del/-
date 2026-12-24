@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <WarningsAsErrors>$(WarningsAsErrors);ASP0016</WarningsAsErrors>
+    <AssemblyName>OpenCryptoToolbox.Web</AssemblyName>
+    <Product>$(ToolboxProductName) Web版</Product>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NativeCryptoEnginePath Condition="'$(NativeCryptoEnginePath)' == ''">$(MSBuildProjectDirectory)\..\..\native\crypto-engine\bin\windows-x64\offline-crypto-engine.exe</NativeCryptoEnginePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\prototype\offline-crypto-tool\**\*.*"
+             Exclude="..\..\prototype\offline-crypto-tool\browser-verification.png;..\..\prototype\offline-crypto-tool\final-verification.png;..\..\prototype\offline-crypto-tool\cert-issue-ca-config.js">
+      <Link>wwwroot\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="$(NativeCryptoEnginePath)">
+      <Link>tools\offline-crypto-engine.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\native\crypto-engine\THIRD_PARTY_NOTICES.md">
+      <Link>THIRD_PARTY_NOTICES.md</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

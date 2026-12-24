@@ -1,0 +1,25 @@
+.protocol-evidence-section {border:1px solid var(--line);border-radius:8px;padding:12px;margin-block:12px;min-width:0;}
+.protocol-evidence-section details {margin-block:8px;}
+.protocol-evidence-section pre,.login-correlation pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;line-height:1.6;}
+.protocol-evidence-section textarea {width:100%;box-sizing:border-box;font-family:monospace;}
+.ike-simple-form{display:grid;gap:12px;margin-block:14px;}
+.ike-simple-form label{display:grid;gap:5px;min-width:0;font-weight:600;}
+.ike-simple-form input,.ike-simple-form select{width:100%;min-width:0;box-sizing:border-box;}
+.ike-simple-form input{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+.ike-simple-form small,.ike-session-note,.ike-field-help,.ike-intro{color:var(--muted);line-height:1.6;font-weight:400;margin:0;overflow-wrap:anywhere;}
+.ike-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.ike-simple-form [hidden]{display:none!important;}
+.ike-simple-form button{justify-self:start;}
+[data-ike-decrypt-status]{min-height:1.5em;overflow-wrap:anywhere;}
+[data-ike-advanced]{border-top:1px solid var(--line);padding-top:10px;}
+[data-ike-advanced] summary{cursor:pointer;}
+@media(max-width:760px){.ike-fields{grid-template-columns:1fr;}}
+.login-source-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.login-source-card {display:grid;gap:8px;min-width:0;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--panel-2);}
+.login-source-card input{max-width:100%;min-width:0;}
+.login-source-card span {overflow-wrap:anywhere;}
+.login-table-scroll {overflow-x:auto;max-width:100%;}
+.login-correlation .result-table{min-width:620px;}
+.login-correlation [data-lf-status]{line-height:1.6;overflow-wrap:anywhere;}
+.wp-conversion-recovery.login-correlation .cr-actions [data-lf-run]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+@media(max-width:760px){.login-source-grid{grid-template-columns:1fr}.login-correlation .cr-actions{flex-wrap:wrap;}}

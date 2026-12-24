@@ -1,0 +1,39 @@
+/* Reserve actual space for the outlet; do not cover results with an overlay. */
+main.workspace { display: flex; flex-direction: column; }
+main.workspace > .topbar { flex: 0 0 auto; }
+main.workspace > #content { flex: 1 1 auto; min-height: 0; height: auto; }
+/* A compact operation outlet, not a permanent diagnostics panel. */
+.workspace-operation-status[hidden] { display: none !important; }
+.workspace-operation-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 8px 14px;
+  color: var(--text, inherit);
+  background: var(--panel, transparent);
+  border-top: 1px solid currentColor;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.workspace-operation-status[data-state="error"] { border-top-width: 3px; }
+.workspace-operation-status [role="status"] { flex: 1; min-width: 0; }
+.workspace-operation-status strong { display: block; }
+#workspaceOperationMessage {
+  display: block;
+  max-height: 6em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#workspaceOperationDismiss {
+  flex: 0 0 auto;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+#workspaceOperationDismiss:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

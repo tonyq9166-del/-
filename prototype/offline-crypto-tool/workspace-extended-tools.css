@@ -1,0 +1,26 @@
+.wp-recipe-editor { margin: 0 0 1.25rem; min-width: 0; }
+.wp-recipe-editor .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.wp-recipe-editor h3 { margin: 0 0 .6rem; font-size: 1rem; }
+.wp-recipe-row { display: grid; grid-template-columns: 1.5rem minmax(9rem, 1fr) minmax(9rem, 1.5fr) auto; gap: .5rem; align-items: center; margin-bottom: .5rem; }
+.wp-recipe-row label, .wp-recipe-row select, .wp-recipe-row input { width: 100%; min-width: 0; }
+.wp-recipe-row select, .wp-recipe-row input { box-sizing: border-box; min-height: 2.5rem; background: var(--panel); color: var(--text); border: 1px solid var(--line-strong); border-radius: 5px; padding: .4rem .6rem; }
+.wp-recipe-row input:disabled { opacity: .6; }
+.wp-recipe-order, .wp-recipe-tools { display: flex; gap: .35rem; flex-wrap: wrap; }
+.wp-recipe-index { text-align: center; color: var(--muted); }
+.wp-recipe-import { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.wp-recipe-import input { width: 1px; height: 1px; opacity: 0; position: absolute; }
+.wp-recipe-import:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wp-recipe-reuse .small-button { margin: .3rem; }
+@media (max-width: 900px) { .wp-recipe-row { grid-template-columns: 1.5rem minmax(0, 1fr); } .wp-recipe-row > label:nth-of-type(2), .wp-recipe-order { grid-column: 2; } }
+.wp-co-steps { min-width: 0; margin-top: 20px; }
+.wp-co-steps details { margin: 10px 0; border: 1px solid var(--border-color, #647780); border-radius: 6px; padding: 12px; }
+.wp-co-steps summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
+.wp-co-steps p { line-height: 1.8; overflow-wrap: anywhere; }
+.wp-co-steps pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; line-height: 1.6; }
+.wp-co-values dt { font-weight: 700; margin-top: 14px; }
+.wp-co-values dd { margin: 0; min-width: 0; }
+.wp-co-values dd p { margin: 6px 0; color: var(--muted); }
+.wp-co-values pre { padding: 10px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 4px; }
+.tool-page[data-tool-id="pqc-container"] .field[hidden],
+.tool-page[data-tool-id="pqc-container"] .tool-option[hidden],
+.tool-page[data-tool-id="pqc-container"] [data-run][hidden] { display: none !important; }

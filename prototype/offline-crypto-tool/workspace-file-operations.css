@@ -1,0 +1,52 @@
+.fo-page{max-width:1360px;margin:auto;padding:20px;color:var(--text);font-size:14px;container-type:inline-size}
+.tool-page.fo-page{min-height:0}
+.fo-page h1{margin:0 0 8px;font-size:20px}.fo-page h2{margin:16px 0 8px;font-size:15px;font-weight:600}.fo-page p{margin:8px 0;line-height:1.5}
+.fo-help,.fo-meta{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.fo-page>.fo-help{max-width:none;margin:0 0 12px;font-size:12px}.fo-meta{font-variant-numeric:tabular-nums}
+.fo-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}.fo-wide{grid-column:1/-1}
+.fo-input-stack{display:grid;align-content:start;gap:12px;min-width:0}.fo-options,.fo-materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;min-width:0}.fo-materials{align-items:start;gap:16px}.fo-materials:has(>.fo-control[hidden])>.fo-control:not([hidden]){grid-column:1/-1}
+html body .tool-page.fo-page[data-tool-id] .fo-options>.fo-control{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:4px 12px;min-width:0;max-width:100%}
+.fo-page .fo-options>.fo-control>label{grid-column:1;grid-row:1;min-height:0;margin:0;align-self:center}.fo-page .fo-options>.fo-control>.fo-help{grid-column:1/-1;grid-row:2;font-size:12px}
+html body .tool-page.fo-page[data-tool-id] .fo-options>.fo-control>:is(select,input){grid-column:2;grid-row:1;width:100%;min-width:0;max-width:100%}
+.fo-control{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0}.fo-control>label,.fo-label,.fo-file-head>label{font-weight:600;font-size:14px;line-height:1.5;text-align:left;min-width:0}
+.fo-control input,.fo-control select,.fo-control textarea{box-sizing:border-box;max-width:100%;width:100%;min-width:0;min-height:36px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font:inherit;caret-color:var(--accent)}
+.fo-control textarea{min-height:96px;resize:vertical;font-family:Consolas,monospace;font-size:13px}.fo-control textarea[readonly]{background:var(--panel-2)}.fo-page .fo-control.field-output{margin-top:12px}
+/* File parameters stack vertically. A horizontal tool-option flex basis would
+   otherwise turn these selects into 120px-tall, content-width controls. */
+html body .tool-page.fo-page .fo-advanced .fo-control.tool-option{align-items:stretch}
+html body .tool-page.fo-page .fo-control.tool-option>select.option-select{flex:0 0 auto;width:100%;height:36px;min-height:36px}
+.fo-page .fo-drop{padding:0;border:0;background:transparent}.fo-file-surface{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;min-width:0;min-height:96px;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}.fo-file-choices{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;gap:8px;align-self:start}.fo-drop:focus-within>.fo-file-surface,.fo-drop[data-drag=true]>.fo-file-surface{outline:2px solid var(--accent);outline-offset:2px}.fo-file-empty{grid-column:1;grid-row:1;font-size:13px;line-height:1.5;color:var(--muted)}.fo-file-surface>.fo-help{grid-column:1/-1;font-size:12px;line-height:1.5}.fo-drop[data-drag=true]>.fo-file-surface{background:var(--panel-2)}
+.fo-page .fo-drop>.wp-field-inspection:is([data-state=empty],[data-state=valid]){display:none}
+.fo-file-list{grid-column:1;grid-row:1;min-width:0;list-style:none;padding:0;margin:0;max-height:144px;overflow:auto;scrollbar-color:var(--line-strong) var(--panel);scrollbar-width:thin}.fo-file-list li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:0;overflow-wrap:anywhere}.fo-file-list li+li{border-top:1px solid var(--line);padding-top:4px;margin-top:4px}.fo-file-list li>span{min-width:0;font-variant-numeric:tabular-nums}.fo-file-list button{flex-shrink:0}
+.fo-operation-controls{display:flex;flex-direction:column;gap:8px;margin:12px 0;min-width:0}.fo-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.fo-page .fo-main-actions{justify-content:center;margin:0;padding:0}.fo-page button{font:inherit;border:1px solid var(--line);border-radius:6px;padding:7px 12px;min-height:36px;background:var(--panel-2);color:var(--text);cursor:pointer}.fo-page button:hover:not(:disabled){border-color:var(--accent)}.fo-page button:disabled{opacity:.55;cursor:default}
+.fo-page button[data-fo-run]{border-color:var(--accent);font-weight:600}.fo-page :is(button,input,select,textarea,summary,.fo-table-wrap):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fo-progress{display:flex;gap:8px;align-items:center;justify-content:center}.fo-progress progress{width:min(100%,460px);height:12px;accent-color:var(--accent)}
+.fo-page .fo-status{min-height:24px;margin:0;text-align:center;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.fo-status[data-kind=idle]{color:var(--muted)}.fo-status[data-kind=error]{color:var(--danger)}
+.fo-output{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.fo-output strong{display:block;margin-bottom:8px;font-weight:600}.fo-output .fo-meta{margin:4px 0}.fo-output pre{max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:var(--panel-2);padding:8px;border-radius:4px}.fo-output .fo-result-summary{font:inherit;line-height:1.5;word-break:normal;overflow-wrap:anywhere}
+.fo-table-wrap{overflow:auto;max-height:420px;min-width:0;max-width:100%;scrollbar-color:var(--line-strong) var(--panel);scrollbar-width:thin}.fo-page table{border-collapse:collapse;min-width:640px;width:100%;font-size:13px}.fo-page th,.fo-page td{padding:8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.fo-page th{position:sticky;top:0;background:var(--panel)}.fo-page td.fo-digest{font-family:Consolas,monospace;max-width:420px;word-break:break-all;font-variant-numeric:tabular-nums}
+.fo-page details{padding:8px 0}.fo-page .fo-advanced{border-top:1px solid var(--line);border-radius:0;padding:12px 0 0}.fo-advanced[open]>.fo-form{margin-top:12px}.fo-page summary{cursor:pointer;font-weight:600;line-height:1.5}.fo-page [hidden]{display:none!important}
+.fo-locate input{min-width:0;max-width:200px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font:inherit}.fo-byte-table td{font-family:Consolas,monospace;font-variant-numeric:tabular-nums;white-space:pre-wrap}.fo-byte-table td:nth-child(2){min-width:160px}.fo-byte-table td:last-child{overflow-wrap:anywhere}.fo-page .fo-byte-table{min-width:580px}
+@container(max-width:700px){.fo-form,.fo-options,.fo-materials{grid-template-columns:minmax(0,1fr)}html body .tool-page.fo-page[data-tool-id] .fo-options>.fo-control{grid-template-columns:minmax(0,1fr)}.fo-page .fo-options>.fo-control>label,.fo-page .fo-options>.fo-control>.fo-help,html body .tool-page.fo-page[data-tool-id] .fo-options>.fo-control>:is(select,input){grid-column:1;grid-row:auto}.fo-file-surface{padding:12px}.fo-file-list li{flex-wrap:wrap;gap:6px 12px}.fo-file-list li>span{flex:1 1 160px}}
+@container(max-width:400px){.fo-file-surface{grid-template-columns:minmax(0,1fr)}.fo-file-choices{grid-column:1;grid-row:2}.fo-file-surface>.fo-help{grid-row:3}}
+@media(max-width:900px){.fo-page{padding:16px}}
+
+/* Keep each byte count and its unit together in the digest queue. */
+.fo-page .fo-queue-table :is(th, td):nth-child(2) { white-space: nowrap; }
+
+/* File-signature material sources share one field and one verify action. */
+.fo-page[data-tool-id="file-signature"] > .fo-form { grid-template-columns: minmax(0,1fr); gap: 20px; }
+.fo-page[data-tool-id="file-signature"] .fo-options { grid-template-columns: minmax(0, 420px); }
+.fo-page[data-tool-id="file-signature"] .fo-signature-material { min-width: 0; padding: 0; margin: 0; border: 0; background: transparent; }
+.fo-page[data-tool-id="file-signature"] .fo-signature-material-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 7px; }
+.fo-page[data-tool-id="file-signature"] .fo-signature-material-label { font-size: 14px; font-weight: 600; line-height: 1.65; }
+.fo-page[data-tool-id="file-signature"] .fo-signature-source-tabs { display: flex; align-items: center; gap: 12px; }
+.fo-page[data-tool-id="file-signature"] .fo-signature-source-tabs button { min-height: 28px; padding: 2px 0; border: 0; border-radius: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 13px; }
+.fo-page[data-tool-id="file-signature"] .fo-signature-source-tabs button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.fo-page[data-tool-id="file-signature"] .fo-signature-material :is(.fo-signature-source-file,.fo-signature-source-paste) > .field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fo-page[data-tool-id="file-signature"] .fo-signature-material .fo-file-surface { min-height: 72px; padding: 10px 12px; }
+.fo-page[data-tool-id="file-signature"] .fo-signature-source-paste textarea { min-height: 104px; }
+.fo-page[data-tool-id="file-signature"] .fo-material-conflict { color: var(--status-warning,var(--warn)); font-size: 13px; }
+.fo-page[data-tool-id="file-signature"] .fo-signature-material:has(.fo-material-conflict:not([hidden])) .fo-signature-source-paste { margin-top: 10px; }
+.fo-page[data-tool-id="file-signature"] .fo-signature-optional { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.fo-page[data-tool-id="file-signature"] .fo-signature-optional button { padding: 0; border: 0; background: transparent; color: var(--accent); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.fo-page[data-tool-id="file-signature"] :is(.fo-signature-protection,.fo-signature-pfx-extra) { min-width: 0; }
+.fo-page[data-tool-id="file-signature"] .cms-results table { min-width: 0; }

@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <ToolboxProductName>商用密码工具箱</ToolboxProductName>
+    <ToolboxIconPath>$(MSBuildThisFileDirectory)prototype\offline-crypto-tool\assets\logo.ico</ToolboxIconPath>
+    <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)VERSION').Trim())</Version>
+    <FileVersion>$(Version).0</FileVersion>
+    <AssemblyVersion>$(Version).0</AssemblyVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)shared\ProductBranding.cs" Link="ProductBranding.cs" />
+  </ItemGroup>
+</Project>

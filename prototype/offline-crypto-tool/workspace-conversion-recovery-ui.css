@@ -1,0 +1,45 @@
+.tool-page.wp-conversion-recovery{width:100%;box-sizing:border-box;container-type:inline-size}
+.wp-conversion-recovery{display:grid;gap:14px;min-width:0;color:var(--text)}
+.wp-conversion-recovery .cr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wp-conversion-recovery label{display:grid;gap:5px;min-width:0}
+.wp-conversion-recovery input,.wp-conversion-recovery select,.wp-conversion-recovery textarea{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid var(--line,#777);border-radius:5px;background:var(--panel-2,#fff);color:inherit;font:inherit}
+.wp-conversion-recovery textarea{font-family:Consolas,monospace;resize:vertical;min-height:95px;overflow-wrap:anywhere}
+.wp-conversion-recovery .cr-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.wp-conversion-recovery .cr-actions button{min-height:42px;min-width:104px;max-width:100%;padding:9px 18px;border:1px solid var(--control-line,var(--line));border-radius:4px;background:var(--panel-2);color:var(--text);font:inherit;line-height:1.4;cursor:pointer}
+.wp-conversion-recovery .cr-actions [data-cr-run]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.wp-conversion-recovery .cr-actions button:hover:not(:disabled){filter:brightness(1.08);border-color:var(--accent)}
+.wp-conversion-recovery .cr-actions button:disabled{opacity:.55;cursor:not-allowed}
+.wp-conversion-recovery .cr-status{margin:0;padding:4px 10px;min-height:20px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);line-height:1.5}
+.wp-conversion-recovery .cr-status[data-state=error]{color:var(--danger,#b00020)}
+.wp-conversion-recovery .cr-note{margin:0;color:var(--muted,inherit);line-height:1.6}
+.wp-conversion-recovery pre{max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel-2);padding:12px;border:1px solid var(--line)}
+.wp-conversion-recovery .cr-files{display:grid;gap:8px}
+.wp-conversion-recovery .cr-source-state{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.wp-conversion-recovery .cr-source-state>span{flex:1 1 240px;overflow-wrap:anywhere;min-width:0}
+.wp-conversion-recovery .cr-file{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid var(--line)}
+.wp-conversion-recovery .cr-table{overflow:auto}
+.wp-conversion-recovery table{width:100%;border-collapse:collapse;min-width:760px}
+.wp-conversion-recovery th,.wp-conversion-recovery td{padding:6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.wp-conversion-recovery input[type=checkbox]{width:18px;min-width:18px;height:18px;min-height:18px;padding:0;margin:0;appearance:auto;accent-color:var(--accent)}
+.wp-conversion-recovery label:has(>input[type=checkbox]){display:flex;align-items:center;gap:8px;margin:8px 0}
+.wp-conversion-recovery :where(button:not([data-cr-run]):not([data-cr-cancel]):not([data-cr-clear])){min-height:34px;padding:6px 12px;border:1px solid var(--control-line,var(--line));border-radius:4px;background:var(--panel-2);color:var(--text);font:inherit;cursor:pointer}
+.wp-conversion-recovery [data-cr-results]{display:grid;gap:12px;min-width:0;border-top:1px solid var(--line);padding-top:16px}
+.wp-conversion-recovery [data-cr-results]:empty{display:none}
+.wp-conversion-recovery td textarea{min-height:70px;max-height:180px}
+.wp-conversion-recovery .cr-row-extra{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.wp-conversion-recovery [hidden]{display:none!important}
+.wp-conversion-recovery button:focus-visible,.wp-conversion-recovery input:focus-visible,.wp-conversion-recovery textarea:focus-visible{outline:2px solid var(--accent,currentColor);outline-offset:2px}
+@container (max-width:760px){.wp-conversion-recovery .cr-grid{grid-template-columns:1fr}}
+@container (max-width:1000px){
+ .wp-conversion-recovery .cr-table table{min-width:0}
+ .wp-conversion-recovery .cr-table thead{display:none}
+ .wp-conversion-recovery .cr-table tbody{display:grid;gap:12px}
+ .wp-conversion-recovery .cr-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:1px solid var(--line);padding:10px}
+ .wp-conversion-recovery .cr-table td{display:grid;gap:6px;min-width:0;border:0;padding:0;align-content:start}
+ .wp-conversion-recovery .cr-table td::before{font-weight:600}
+ .wp-conversion-recovery .cr-table td:nth-child(1)::before{content:'编号／验证角色'}
+ .wp-conversion-recovery .cr-table td:nth-child(2)::before{content:'已知明文片段'}
+ .wp-conversion-recovery .cr-table td:nth-child(3)::before{content:'对应完整密文'}
+ .wp-conversion-recovery .cr-table td:nth-child(4)::before{content:'片段字节偏移'}
+}
+@container (max-width:760px){.wp-conversion-recovery .cr-table tr{grid-template-columns:minmax(0,1fr)}}

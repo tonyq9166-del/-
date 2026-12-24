@@ -1,0 +1,11 @@
+.tls-session-transfer { margin-top: 14px; }
+.tls-session-transfer > summary { cursor: pointer; font-weight: 600; padding: 9px 0; }
+.tls-session-transfer > label { display: grid; gap: 7px; margin: 10px 0; }
+.tls-session-transfer select { max-width: 100%; min-width: 0; background: var(--panel); color: var(--text); }
+.tls-session-transfer .cr-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.tls-session-transfer .ev-grid { min-width: 0; }
+.tls-session-transfer textarea { background: var(--panel); color: var(--text); }
+.tls-session-transfer pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel-2); color: var(--text); font-family: var(--mono, "Cascadia Mono", Consolas, monospace); }
+.tls-decoded-import { margin: 14px 0; padding: 0 14px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.tls-decoded-import .ev-grid > label { min-width: 0; display: grid; gap: 7px; }
+.tls-decoded-import input { max-width: 100%; min-width: 0; }

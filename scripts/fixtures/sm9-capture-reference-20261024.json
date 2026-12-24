@@ -1,0 +1,88 @@
+{
+  "testOnly": true,
+  "source": "GoTLCP 1b042661466d3d956ffb4c1b35654d20ca29ce59 real UDP and separate gmsm v0.45.0; public temporary user keys/scalars only, no KGC master private keys; excluded from application resources",
+  "vectors": [
+    {
+      "suite": "e015",
+      "source": "outputs/dtlcp-sm9-formal-20261024/peer-r2/TEST_ONLY-ibsdh-e015-native.json",
+      "sha256": "30475b06cc07cd5afe09a3dcf44b5f72894a76cc8bf7bb2a1388a557383de270",
+      "roles": [
+        {
+          "expectedOutput": "1gAcq6lHa2ameWGMxmEUUPs54KD8ZsfB0tWT2AJQ7K9oF4+rgPwOli32vpJBCbKT",
+          "request": {
+            "command": "datagramAgreement",
+            "context": "server",
+            "identity": "c2VydmVyQFBVQkxJQy1URVNULU9OTFkuaW52YWxpZA==",
+            "input": "BESf/L00z+WVg+RWvu0drVkkBpw1bhtjskGQ7PNOKITRtYhVIl2CHPZaFtqst4dczKdVsnAZgCyOoCH+bTUmKCM=",
+            "key": "d2uccNcZpVvp+ARbwRR+5j3ySZhfEZwQj6BQA1Fkeno=",
+            "length": 48,
+            "masterPublic": "A0IABBR8YkRbMeMBMWR25Bi5P2Z+9t6Q/B9LYrBwSC6obnzWn0DMpXm37mIn88QUEm37be4NVZjbjXuPTWH3SUq0OX0=",
+            "parameterSet": "SM9",
+            "peerIdentity": "Y2xpZW50QFBVQkxJQy1URVNULU9OTFkuaW52YWxpZA==",
+            "privateKey": "MIHhAgEAMA0GCSqBHM9VAYIuAwUABIHMMIHJA4GCAAREQAvwZDM4kHUoX+J8yJ6FyTg9I5Wb+ljzcPQErYHwzmq3XlHxNS5iiRmfQ/6bAGNwTkpG+AVRyYNdyEWMOwR5SOprEjy3U/B0kyL85pwJOb+6IF1n8naAEdjsywRZYLmRCmzGahvwzEIuXGehPcbTKC3JsCqrcZaTCXiVhjvbmQNCAAQUfGJEWzHjATFkduQYuT9mfvbekPwfS2KwcEguqG581p9AzKV5t+5iJ/PEFBJt+23uDVWY2417j01h90lKtDl9",
+            "publicKey": "BIrpDL1SvDfZRJuvntnakz0PeGPcmseiTgbeuPUCgE5jiGnJ45JCWJgtaU2g6pYX8zer8uTaAQ+zn3HcwD4qs6w=",
+            "purpose": "dtlcp-sm9-agreement-gmt0024"
+          }
+        },
+        {
+          "expectedOutput": "1gAcq6lHa2ameWGMxmEUUPs54KD8ZsfB0tWT2AJQ7K9oF4+rgPwOli32vpJBCbKT",
+          "request": {
+            "command": "datagramAgreement",
+            "context": "client",
+            "identity": "Y2xpZW50QFBVQkxJQy1URVNULU9OTFkuaW52YWxpZA==",
+            "input": "BIrpDL1SvDfZRJuvntnakz0PeGPcmseiTgbeuPUCgE5jiGnJ45JCWJgtaU2g6pYX8zer8uTaAQ+zn3HcwD4qs6w=",
+            "key": "XjE4y8p+Q3bhDnVZ5zJpipuBbAqYEY+VsiHcCZY2nhM=",
+            "length": 48,
+            "masterPublic": "A0IABBR8YkRbMeMBMWR25Bi5P2Z+9t6Q/B9LYrBwSC6obnzWn0DMpXm37mIn88QUEm37be4NVZjbjXuPTWH3SUq0OX0=",
+            "parameterSet": "SM9",
+            "peerIdentity": "c2VydmVyQFBVQkxJQy1URVNULU9OTFkuaW52YWxpZA==",
+            "privateKey": "MIHhAgEAMA0GCSqBHM9VAYIuAwUABIHMMIHJA4GCAARYo9aSNDlO46wtDua3zLcOmHFDKR7OYMElpSco4aaQKwMGHGs4oaDZqG6CXeFanq3Gzkm0YMRf+HadXfd3yjOCKwXvA6GRGXUGRTmN316O7yL+2OFn3OUG6CsRN+tFEf4e8IjMr4vq0mEaoshatPTxSsdIF8HFS99xGxHs3BhA6gNCAAQUfGJEWzHjATFkduQYuT9mfvbekPwfS2KwcEguqG581p9AzKV5t+5iJ/PEFBJt+23uDVWY2417j01h90lKtDl9",
+            "publicKey": "BESf/L00z+WVg+RWvu0drVkkBpw1bhtjskGQ7PNOKITRtYhVIl2CHPZaFtqst4dczKdVsnAZgCyOoCH+bTUmKCM=",
+            "purpose": "dtlcp-sm9-agreement-gmt0024"
+          }
+        }
+      ]
+    },
+    {
+      "suite": "e055",
+      "source": "outputs/dtlcp-sm9-formal-20261024/peer-r2/TEST_ONLY-ibsdh-e055-native.json",
+      "sha256": "bc49a7a7515591a7e093d97028d97d4663332579f9466b6b1542799a7d654967",
+      "roles": [
+        {
+          "expectedOutput": "xy9nofXCsmQ+/x2Fn4sd8vl8oLSWmCBa4FNNbUy16ROU0j8hfthtVyVnDhRPO/2t",
+          "request": {
+            "command": "datagramAgreement",
+            "context": "server",
+            "identity": "c2VydmVyQFBVQkxJQy1URVNULU9OTFkuaW52YWxpZA==",
+            "input": "BE0pfDLHRC3zDbhzF+lWQx5ADNy2BZ+vBzXVrpVhwj80rX8Bqc3/WpfrheIekuRzLEKcnn1NBWPYWWcayJMprsA=",
+            "key": "Oln+wP7eBOb2CRCQ6rKRxeoFpmUeNpdbznwJkkEXSLE=",
+            "length": 48,
+            "masterPublic": "A0IABBR8YkRbMeMBMWR25Bi5P2Z+9t6Q/B9LYrBwSC6obnzWn0DMpXm37mIn88QUEm37be4NVZjbjXuPTWH3SUq0OX0=",
+            "parameterSet": "SM9",
+            "peerIdentity": "Y2xpZW50QFBVQkxJQy1URVNULU9OTFkuaW52YWxpZA==",
+            "privateKey": "MIHhAgEAMA0GCSqBHM9VAYIuAwUABIHMMIHJA4GCAAREQAvwZDM4kHUoX+J8yJ6FyTg9I5Wb+ljzcPQErYHwzmq3XlHxNS5iiRmfQ/6bAGNwTkpG+AVRyYNdyEWMOwR5SOprEjy3U/B0kyL85pwJOb+6IF1n8naAEdjsywRZYLmRCmzGahvwzEIuXGehPcbTKC3JsCqrcZaTCXiVhjvbmQNCAAQUfGJEWzHjATFkduQYuT9mfvbekPwfS2KwcEguqG581p9AzKV5t+5iJ/PEFBJt+23uDVWY2417j01h90lKtDl9",
+            "publicKey": "BIKSyArQ6QhZ7rmB4QAqg+bI5jBXKAvt+CDLjE3x/I6ifmpOxTz1oWfsZd4lpWoSaWD6QzCN6Le4TIb5wcRMG6M=",
+            "purpose": "dtlcp-sm9-agreement-gmt0024"
+          }
+        },
+        {
+          "expectedOutput": "xy9nofXCsmQ+/x2Fn4sd8vl8oLSWmCBa4FNNbUy16ROU0j8hfthtVyVnDhRPO/2t",
+          "request": {
+            "command": "datagramAgreement",
+            "context": "client",
+            "identity": "Y2xpZW50QFBVQkxJQy1URVNULU9OTFkuaW52YWxpZA==",
+            "input": "BIKSyArQ6QhZ7rmB4QAqg+bI5jBXKAvt+CDLjE3x/I6ifmpOxTz1oWfsZd4lpWoSaWD6QzCN6Le4TIb5wcRMG6M=",
+            "key": "JRDZPUGyQcTUzrdYTXKUxbssCEyTnzvndcSEmDLu6Xg=",
+            "length": 48,
+            "masterPublic": "A0IABBR8YkRbMeMBMWR25Bi5P2Z+9t6Q/B9LYrBwSC6obnzWn0DMpXm37mIn88QUEm37be4NVZjbjXuPTWH3SUq0OX0=",
+            "parameterSet": "SM9",
+            "peerIdentity": "c2VydmVyQFBVQkxJQy1URVNULU9OTFkuaW52YWxpZA==",
+            "privateKey": "MIHhAgEAMA0GCSqBHM9VAYIuAwUABIHMMIHJA4GCAARYo9aSNDlO46wtDua3zLcOmHFDKR7OYMElpSco4aaQKwMGHGs4oaDZqG6CXeFanq3Gzkm0YMRf+HadXfd3yjOCKwXvA6GRGXUGRTmN316O7yL+2OFn3OUG6CsRN+tFEf4e8IjMr4vq0mEaoshatPTxSsdIF8HFS99xGxHs3BhA6gNCAAQUfGJEWzHjATFkduQYuT9mfvbekPwfS2KwcEguqG581p9AzKV5t+5iJ/PEFBJt+23uDVWY2417j01h90lKtDl9",
+            "publicKey": "BE0pfDLHRC3zDbhzF+lWQx5ADNy2BZ+vBzXVrpVhwj80rX8Bqc3/WpfrheIekuRzLEKcnn1NBWPYWWcayJMprsA=",
+            "purpose": "dtlcp-sm9-agreement-gmt0024"
+          }
+        }
+      ]
+    }
+  ]
+}

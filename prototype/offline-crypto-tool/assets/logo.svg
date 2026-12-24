@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="商用密码工具箱">
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="#0aa976"/>
+  <path d="M94 114V88a34 34 0 0 1 68 0v26" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+  <rect x="70" y="106" width="116" height="88" rx="20" fill="#fff"/>
+  <circle cx="128" cy="143" r="11" fill="#0aa976"/>
+  <path d="M128 148v18" fill="none" stroke="#0aa976" stroke-width="10" stroke-linecap="round"/>
+</svg>

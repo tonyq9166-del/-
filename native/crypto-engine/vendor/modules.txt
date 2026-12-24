@@ -1,0 +1,54 @@
+# github.com/emmansun/gmsm v0.43.0
+## explicit; go 1.24.0
+github.com/emmansun/gmsm/cipher
+github.com/emmansun/gmsm/observer
+github.com/emmansun/gmsm/ecdh
+github.com/emmansun/gmsm/internal/alias
+github.com/emmansun/gmsm/internal/bigmod
+github.com/emmansun/gmsm/internal/byteorder
+github.com/emmansun/gmsm/internal/cipher/xts
+github.com/emmansun/gmsm/internal/cpuid
+github.com/emmansun/gmsm/internal/deps/cpu
+github.com/emmansun/gmsm/internal/godebug
+github.com/emmansun/gmsm/internal/randutil
+github.com/emmansun/gmsm/internal/sm2ec
+github.com/emmansun/gmsm/internal/sm2ec/fiat
+github.com/emmansun/gmsm/internal/sm3
+github.com/emmansun/gmsm/internal/sm4
+github.com/emmansun/gmsm/internal/sm9
+github.com/emmansun/gmsm/internal/sm9/bn256
+github.com/emmansun/gmsm/internal/subtle
+github.com/emmansun/gmsm/internal/zuc
+github.com/emmansun/gmsm/mldsa
+github.com/emmansun/gmsm/padding
+github.com/emmansun/gmsm/pkcs
+github.com/emmansun/gmsm/pkcs/internal/md2
+github.com/emmansun/gmsm/pkcs/internal/rc2
+github.com/emmansun/gmsm/pkcs7
+github.com/emmansun/gmsm/shake
+github.com/emmansun/gmsm/slhdsa
+github.com/emmansun/gmsm/sm2
+github.com/emmansun/gmsm/sm2/sm2ec
+github.com/emmansun/gmsm/sm3
+github.com/emmansun/gmsm/sm4
+github.com/emmansun/gmsm/sm9
+github.com/emmansun/gmsm/smx509
+github.com/emmansun/gmsm/zuc
+# golang.org/x/crypto v0.48.0
+## explicit; go 1.24.0
+golang.org/x/crypto/cryptobyte
+golang.org/x/crypto/cryptobyte/asn1
+golang.org/x/crypto/ocsp
+golang.org/x/crypto/pbkdf2
+golang.org/x/crypto/scrypt
+# golang.org/x/text v0.34.0
+## explicit; go 1.24.0
+golang.org/x/text/cases
+golang.org/x/text/internal
+golang.org/x/text/internal/language
+golang.org/x/text/internal/language/compact
+golang.org/x/text/internal/tag
+golang.org/x/text/language
+golang.org/x/text/transform
+golang.org/x/text/unicode/norm
+

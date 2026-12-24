@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>$(ToolboxIconPath)</ApplicationIcon>
+    <AssemblyName>OpenCryptoToolbox</AssemblyName>
+    <RootNamespace>OfflineCryptoTool</RootNamespace>
+    <Product>$(ToolboxProductName)</Product>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+    <NativeCryptoEnginePath Condition="'$(NativeCryptoEnginePath)' == ''">$(MSBuildProjectDirectory)\..\..\native\crypto-engine\bin\windows-x64\offline-crypto-engine.exe</NativeCryptoEnginePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3351.48" />
+  </ItemGroup>
+
+  <!-- WebView2's package targets add both UI frameworks; this application uses WinForms only. -->
+  <Target Name="ExcludeUnusedWebView2WpfReference" BeforeTargets="ResolveAssemblyReferences" Condition="'$(UseWPF)' != 'true'">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(NativeCryptoEnginePath)"
+                      LogicalName="OfflineCryptoTool.Native.offline-crypto-engine.exe" />
+    <EmbeddedResource Include="..\..\native\crypto-engine\THIRD_PARTY_NOTICES.md"
+                      LogicalName="OfflineCryptoTool.Native.THIRD_PARTY_NOTICES.md" />
+  </ItemGroup>
+
+  <!-- Loose UI files are useful for local Debug iteration only. Release builds use the
+       gzip-compressed EmbeddedApp resources so source files and fixed test CA material
+       are not copied beside the executable. -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <Content Include="..\..\prototype\offline-crypto-tool\**\*.*"
+             Exclude="..\..\prototype\offline-crypto-tool\browser-verification.png;..\..\prototype\offline-crypto-tool\final-verification.png;..\..\prototype\offline-crypto-tool\cert-issue-ca-config.js">
+      <Link>app\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="EmbeddedApp\**\*.*" />
+    <Content Remove="EmbeddedApp\**\*.*" />
+  </ItemGroup>
+
+  <Target Name="BuildEmbeddedWebApp" BeforeTargets="AssignTargetPaths" Condition="'$(Configuration)' != 'Debug'">
+    <Exec Command="node &quot;$(MSBuildProjectDirectory)\..\..\scripts\build_embedded_app.mjs&quot; &quot;$(MSBuildProjectDirectory)\..\..\prototype\offline-crypto-tool&quot; &quot;$(MSBuildProjectDirectory)\EmbeddedApp&quot;" />
+    <ItemGroup>
+      <!-- Match the HTTP route byte-for-byte. Default MSBuild naming rewrites
+           directory hyphens (code-ocr -> code_ocr) and breaks lazy assets. -->
+      <_EmbeddedWebAsset Include="$(MSBuildProjectDirectory)\EmbeddedApp\**\*.*" />
+      <EmbeddedResource Include="@(_EmbeddedWebAsset)">
+        <LogicalName>OfflineCryptoTool.EmbeddedApp.$([System.String]::Copy('%(_EmbeddedWebAsset.RecursiveDir)').Replace('\', '.').Replace('/', '.'))%(_EmbeddedWebAsset.Filename)%(_EmbeddedWebAsset.Extension)</LogicalName>
+        <WithCulture>false</WithCulture>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+
+</Project>

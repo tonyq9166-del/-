@@ -1,0 +1,53 @@
+/* One scale for the application shell; this compact slider is in the top layer. */
+.topbar #uiScaleButton {
+  flex: 0 0 36px;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.topbar #uiScaleButton > svg { display: block; width: 18px; height: 18px; }
+.topbar #uiScaleButton:hover,
+.topbar #uiScaleButton[aria-expanded="true"] { border-color: var(--accent); background: var(--panel-2); }
+.ui-scale-popover {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: min(260px, calc(100vw - 16px));
+  margin: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 12%, transparent);
+  font: 14px/1.5 var(--font);
+}
+.ui-scale-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-weight: 500; }
+.ui-scale-heading output { font-variant-numeric: tabular-nums; }
+.ui-scale-popover #uiScaleRange {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.ui-scale-limits { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ui-scale-popover::backdrop { background: transparent; }
+#uiScaleButton:focus-visible,
+#uiScaleRange:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

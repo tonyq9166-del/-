@@ -1,0 +1,23 @@
+/* Workspace actions share the top bar. Menus/notices never reserve a row. */
+.topbar .workspace-session-toolbar{display:flex;align-items:center;flex:0 0 auto;gap:4px;min-width:0;padding:0;border:0;background:transparent;color:var(--text)}
+.workspace-session-toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:13px;line-height:1.4;min-height:32px;padding:5px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--text);cursor:pointer;white-space:nowrap}
+.workspace-session-toolbar button:hover:not(:disabled){background:var(--workbench-hover,var(--panel-2));border-color:var(--line)}
+.workspace-session-toolbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.workspace-session-toolbar button:disabled{opacity:.55;cursor:wait}
+.workspace-session-toolbar svg{display:block;width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.workspace-session-toolbar .session-save-group{display:flex;align-items:center;flex:0 0 auto;border:1px solid var(--line);border-radius:6px}
+.topbar .workspace-session-toolbar .session-save-group>[data-session-save=all]{border-radius:5px 0 0 5px;border:0;color:var(--accent)}
+.topbar .workspace-session-toolbar [data-session-menu-toggle]{width:25px;min-width:25px;padding:5px 3px;border:0;border-left:1px solid var(--line);border-radius:0 5px 5px 0}
+.workspace-session-toolbar [data-session-menu-toggle] svg{width:13px;height:13px}
+.workspace-session-toolbar [hidden]{display:none!important}
+.workspace-session-menu,.workspace-session-notice{position:fixed;inset:auto;left:0;top:0;margin:0;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);box-shadow:var(--dialog-shadow,0 8px 28px #0003);z-index:11000;overflow:auto}
+.workspace-session-menu{min-width:190px;display:flex;flex-direction:column;gap:2px}
+.workspace-session-menu>button{width:100%;min-height:36px;justify-content:flex-start;text-align:left;padding:8px 12px;border-radius:5px}
+.workspace-session-menu::backdrop,.workspace-session-notice::backdrop{background:transparent;pointer-events:none}
+.workspace-session-notice{display:flex;align-items:flex-start;gap:12px;width:max-content;max-width:420px;padding:12px 14px}
+.workspace-session-notice [data-session-status]{flex:1;min-width:0;max-width:330px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.workspace-session-notice[data-error=true]{border-color:var(--danger)}
+.workspace-session-notice [data-session-status][data-error=true]{color:var(--danger)}
+.session-notice-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.workspace-session-notice [data-session-dismiss]{min-height:28px;width:28px;padding:4px;color:var(--muted)}
+@container (max-width:900px){.topbar .workspace-session-toolbar>[data-session-open]>span{display:none}.topbar .workspace-session-toolbar>[data-session-open]{padding-inline:6px}}

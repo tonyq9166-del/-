@@ -1,0 +1,37 @@
+/* Behavioral layer shared by the existing specialized tool layouts. */
+.tool-page .field[hidden], .wp-heavy-panel [hidden], .wp-file-hash-panel [hidden], .wp-execution-place [hidden] { display:none !important; }
+.tool-page .wp-page-heading-sr { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip-path:inset(50%) !important; white-space:nowrap !important; border:0 !important; }
+.wp-result-freshness,.wp-kdf-summary { padding:.7rem; border-inline-start:3px solid currentColor; line-height:1.6; }
+/* Historical results keep the normal editor outline. The adjacent status
+   message and history icon identify changed input without outlining its data. */
+.wp-result-freshness .wp-result-detail { display:block; margin:3px 0 0 22px; color:var(--muted); font-size:12px; font-weight:400; }
+.wp-result-freshness .wp-result-detail:empty { display:none; }
+.wp-heavy-actions .wp-primary-action { font-weight:700; border:2px solid currentColor; }
+.wp-virtual-shell:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.wp-virtual-shell:focus .wp-virtual-row.is-active { outline:2px solid currentColor; outline-offset:-2px; }
+#content { scroll-padding-bottom:calc(var(--operation-clearance,0px) + 20px); padding-bottom:calc(var(--operation-clearance,0px) + 24px); }
+.home-page .wp-task-grid { margin-top:1rem; }
+.home-page [data-wp-home-search] { min-height:38px; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:6px; background:var(--panel-2); color:var(--text); cursor:pointer; }
+.home-page [data-wp-home-search]:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.home-page .wp-task-links button span { white-space:normal; text-overflow:clip; overflow:visible; line-height:1.55; overflow-wrap:anywhere; }
+[data-wp-har-source], [data-wp-asn1-source] { overflow-wrap:anywhere; padding:.5rem .7rem; border-inline-start:3px solid transparent; }
+[data-wp-har-source][data-state="warning"], [data-wp-asn1-source][data-state="warning"] { border-inline-start-color:currentColor; font-weight:600; }
+.wp-heavy-results:not([hidden]) { display:grid; gap:12px; min-width:0; }
+.wp-heavy-controls input[type="search"] { width:100%; min-width:0; min-height:38px; padding:7px 9px; border:1px solid var(--line); border-radius:7px; background:var(--panel-2); color:var(--text); }
+/* Wide tables scroll inside their own viewport, never through the form grid. */
+.wp-heavy-body { grid-template-columns:minmax(0,1fr); }
+.wp-heavy-body > *, .wp-heavy-results > *, .wp-heavy-controls > *, .wp-file-hash-body > *, .wp-file-hash-controls > * { min-width:0; max-width:100%; }
+.wp-heavy-panel, .wp-file-hash-panel, .wp-compare-panel { min-width:0; max-width:100%; }
+.wp-heavy-note, .wp-heavy-status, .wp-file-hash-status, .wp-result-freshness { overflow-wrap:anywhere; }
+.wp-heavy-controls input, .wp-heavy-controls select, .wp-file-hash-controls input, .wp-file-hash-controls select { max-width:100%; min-width:0; box-sizing:border-box; }
+.wp-heavy-actions, .wp-file-hash-actions { justify-content:center; }
+.field-toolbar .byte-count[hidden] { display:none !important; }
+.field-toolbar .wp-field-inspection { flex:1 1 0; min-width:0; margin:0; padding:0; font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+.field-toolbar:has(.wp-field-inspection) { align-items:center; gap:10px; }
+.field-toolbar > [data-action="clear"] { flex:0 0 auto; }
+.wp-input-file-source { margin:6px 0; color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+/* Integrated packet overview and full detail are alternate views, never two lists. */
+.tool-page .protocol-results[hidden] { display: none !important; }
+/* Pending evidence is neutral, not a green compliance/success verdict. */
+.protocol-results .risk-none, .protocol-risk-list .risk-none { color:var(--text); background:var(--workbench-surface-2, var(--panel-2)); border-color:var(--workbench-divider, var(--border)); }
+.protocol-risk-list a, .protocol-risk-list a:visited { color:var(--text); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }

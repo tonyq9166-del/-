@@ -1,0 +1,254 @@
+/* Keep each field name beside its format controls without changing DOM order. */
+html body .tool-page .field:not(.analysis-result-text):has(> .field-label + .field-control-row) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 5px 10px;
+}
+
+html body .tool-page .field:has(> .field-label + .field-control-row) > .field-label {
+  flex: 0 1 auto;
+  align-self: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+html body .tool-page .field:has(> .field-label + .field-control-row) > .field-control-row {
+  flex: 1 1 220px;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  margin: 0;
+  gap: 5px 8px;
+}
+
+html body .tool-page .field:has(> .field-label + .field-control-row) > :not(.field-label):not(.field-control-row) {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+html body .tool-page .field:has(> .field-label + .field-control-row) > .field-help {
+  margin-top: 0;
+}
+
+html body .tool-page .field-control-row > .segmented {
+  max-width: 100%;
+  min-width: 0;
+}
+
+html body .tool-page .field-control-row > .field-actions {
+  margin-inline-start: auto;
+  flex-wrap: wrap;
+}
+
+/* Keep related selectors in one horizontal bar whenever their content fits.
+   Flex wrapping follows the usable page width, rather than the zoom setting. */
+html[data-ui-scale] body .tool-page[data-tool-id] .tool-options-select-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+html[data-ui-scale] body .tool-page[data-tool-id] .tool-options-select-row > .tool-option {
+  flex: 1 1 180px;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Algorithm, mode and padding each stay beside their own selector. */
+html body .tool-page[data-tool-id] .tool-options .tool-option[data-option-id],
+html body .tool-page[data-tool-id] .tool-option[data-option-id]:has(> select) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+html body .tool-page .tool-option > span {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html body .tool-page .tool-option > select.option-select {
+  flex: 1 1 120px;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+html body .tool-page .field:has(> .field-label + select.option-select) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 6px 10px;
+}
+
+html body .tool-page .field:has(> .field-label + select.option-select) > .field-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+html body .tool-page .field:has(> .field-label + select.option-select) > select.option-select {
+  flex: 1 1 160px;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+html body .tool-page .field:has(> .field-label + select.option-select) > .field-help {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: 0;
+}
+
+html body .tool-page .field-option-inline > .field-option-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+/* A long analysis must not spread the certificate input's rows vertically. */
+html body .cert-format-tool .cert-format-layout {
+  align-items: start;
+}
+
+/* Names lead the field; encoding and material actions remain secondary. */
+html body :is(.tool-page, [role="dialog"]) .field-label,
+html body :is(.tool-page, [role="dialog"]) .tool-option > span,
+html body .cert-export-name > span,
+html body .wp-search-label {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+html body :is(.tool-page, [role="dialog"]) .field-control-row > .segmented {
+  min-height: 28px;
+  padding: 2px;
+  gap: 1px;
+}
+
+html body :is(.tool-page, [role="dialog"]) .field-control-row .segment {
+  min-height: 24px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+html body :is(.tool-page, [role="dialog"]) .field-control-row .segment.active {
+  font-weight: 500;
+}
+
+html body :is(.tool-page, [role="dialog"]) .field-actions .small-button,
+html body .cert-export-dialog .small-button {
+  min-height: 28px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Dedicated editors use native labels instead of the shared field heading.
+   Only labels containing a value control lead the field; checkboxes, notes,
+   and file-upload buttons keep their existing secondary treatment. */
+html body :is(.tool-page.wp-conversion-recovery, .tool-page .wp-compare-panel, .evidence-verification, .wp-dialog .wp-transfer-controls) label:has(> :is(select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]))),
+html body .tool-page.wp-asn1-builder .sd-fields > strong,
+html body .tool-page .ca-editor-panel > label {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* Label emphasis must not make entered values or inline hints bold. */
+html body :is(.tool-page.wp-conversion-recovery, .tool-page .wp-compare-panel, .evidence-verification, .wp-dialog .wp-transfer-controls) label > :is(select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])) {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+html body .evidence-verification label > strong {
+  font-weight: 600;
+}
+
+html body :is(.tool-page.wp-conversion-recovery, .evidence-verification) label > .cr-note {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* The conversion and ASN.1 editors use label-wrapped selects. Give their
+   single-selector parameters the same compact row as the shared forms. */
+html body .tool-page.wp-conversion-recovery label:has(> select):not(:has(> input, > textarea)) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html body .tool-page.wp-conversion-recovery label:has(> select):not(:has(> input, > textarea)) > select {
+  flex: 1 1 160px;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Nested editors must use the available workspace width after user zoom. */
+html body .wp-asn1-builder :is(.ab-node-workspace, .sd-workspace, .sd-fields, [data-ab-editor]),
+html body .random-method-panel {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+html body .wp-asn1-builder .ab-toolbar > label {
+  min-width: 0;
+}
+
+html body .random-method-heading {
+  flex-wrap: wrap;
+}
+
+html body .random-method-heading > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@container (max-width: 620px) {
+  .tool-page .wp-recipe-row {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+  .tool-page .wp-recipe-row > label:nth-of-type(2),
+  .tool-page .wp-recipe-order {
+    grid-column: 2;
+  }
+}
+
+@container (max-width: 440px) {
+  .tool-page.wp-asn1-builder button,
+  .tool-page .crypto-guide-card > button {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

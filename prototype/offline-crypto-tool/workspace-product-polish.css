@@ -1,0 +1,307 @@
+/* Final presentation layer: shared product typography, density and surfaces.
+   Keep behavior/hidden states, protocol columns and virtual row metrics owned
+   by their modules. Geometry refinements are authorized by the 2026-09-21 brief. */
+body {
+  --font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --mono: "Cascadia Code", Consolas, "Microsoft YaHei UI", monospace;
+  --sidebar-w: 236px;
+  --control-sm: 32px;
+  --control-md: 36px;
+  --control-lg: 40px;
+  --radius-control: 12px;
+  --radius-card: 14px;
+  --radius-dialog: 16px;
+  --line-subtle: color-mix(in srgb, var(--line) 60%, transparent);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+body[data-theme="light"] {
+  --bg: #ffffff; --bg-deep: #f7f9f8;
+  --panel: #ffffff; --panel-2: #f5f7f6; --panel-3: #edf2ef;
+  --workbench-shell: #ffffff; --workbench-rail: #f7f9f8;
+  --text: #25342e; --muted: #607068; --muted-2: #607068;
+  --line: #dce4df; --control-line: #8c9d93;
+  --accent: #226d57; --accent-2: #226d57;
+  --selected-nav: #e6f0ea; --selected-pill: #ffffff; --option-track: #eef3f0;
+  --surface-shadow: 0 2px 10px #18342506;
+  --dialog-shadow: 0 24px 72px #16342426, 0 4px 16px #1634240a;
+  --overlay-surface: rgba(22, 35, 29, .38);
+  --chrome-seam: #edf2ee; --panel-edge: #e5ece7; --scroll-thumb-soft: #b9cbbf;
+}
+body[data-theme="dark-blue"] {
+  --bg: #0c100f; --bg-deep: #090d0b;
+  --panel: #151c18; --panel-2: #1a231e; --panel-3: #202c25;
+  --workbench-shell: #0e1410; --workbench-rail: #0c120e;
+  --text: #e5ece7; --muted: #a5b3a9; --muted-2: #a5b3a9;
+  --line: #2e3b32; --control-line: #607367;
+  --accent: #86c9aa; --accent-2: #86c9aa;
+  --selected-nav: #20382b; --selected-pill: #304c3b; --option-track: #1c2921;
+  --surface-shadow: 0 2px 10px #0000000d;
+  --dialog-shadow: 0 24px 72px #00000066, 0 4px 16px #00000033;
+  --overlay-surface: rgba(4, 10, 7, .7);
+  --chrome-seam: #26352b; --panel-edge: #314236; --scroll-thumb-soft: #4b6653;
+}
+body[data-theme="light"], body[data-theme="dark-blue"] {
+  --border: var(--line);
+  --line-strong: var(--control-line);
+  --workbench-divider-strong: var(--control-line);
+}
+
+/* Quiet navigation, with a clear active tool and comfortable hit targets. */
+.brand { gap: 8px; padding-inline: 12px; min-height: 58px; border-bottom-color: transparent; }
+.sidebar { border-right-color: var(--chrome-seam); }
+.brand-mark { width: 26px; height: 26px; flex-basis: 26px; }
+.brand-title { font-size: 14px; line-height: 1.5; font-weight: 600; letter-spacing: 0; }
+.edition-badge { margin-left: 4px; padding: 2px 5px; font-size: 10px; font-weight: 500; }
+.sidebar-body { padding: 8px 0; scrollbar-color: var(--scroll-thumb-soft) transparent; }
+.sidebar .group-button { min-height: 36px; padding-inline: 12px; font-size: 13px; font-weight: 600; }
+.sidebar .menu-icon svg { stroke-width: 1.8; }
+.submenu .menu-leaf { min-height: 34px; margin-inline: 8px; width: calc(100% - 16px); padding-inline: 10px; font-size: 13px; line-height: 1.5; }
+.submenu .menu-leaf.active { color: var(--text); font-weight: 600; }
+.sidebar-footer { padding: 8px 12px; }
+.sidebar-footer .collapse-button { min-height: 32px; border-color: transparent; background: transparent; }
+.sidebar-footer .collapse-button:hover { background: var(--workbench-hover); }
+.topbar { gap: 6px; padding: 8px 12px; border-bottom-color: var(--chrome-seam); }
+.tabs { gap: 6px; }
+.tab, .tab.active { min-height: 36px; border-radius: 10px; font-size: 13px; }
+.tab:not(.active) { border-color: transparent; }
+.tab.active { border-color: var(--line); background: var(--selected-nav); box-shadow: none; }
+.topbar .wp-toolbar { gap: 4px; }
+.topbar .wp-toolbar button { min-height: 32px; padding: 4px 8px; border-color: transparent; border-radius: 8px; background: transparent; font-size: 13px; }
+.topbar .wp-toolbar button:hover { background: var(--workbench-hover); border-color: var(--line); }
+.topbar :is(.ui-scale-button,.theme-toggle,.more-tabs) { min-height: 36px; height: 36px; border-radius: 9px; font-size: 13px; }
+.topbar .ui-scale-button { min-width: 82px; }
+.tab-menu,.context-menu { border-color: var(--panel-edge); border-radius: var(--radius-control); background: var(--panel); box-shadow: var(--dialog-shadow); overscroll-behavior: contain; scrollbar-color: var(--scroll-thumb-soft) transparent; }
+.overflow-row { display: grid; grid-template-columns: minmax(0,1fr) 32px; align-items: center; gap: 4px; }
+.overflow-row:not(:has(.overflow-close)) { grid-template-columns: minmax(0,1fr); }
+.overflow-row > .overflow-item,.context-menu .context-item { min-height: 36px; padding: 8px 10px; border-radius: 8px; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+.overflow-row > .overflow-item { min-width: 0; width: 100%; }
+.overflow-row > .overflow-close { display: grid; place-items: center; width: 32px; height: 32px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.overflow-row > .overflow-close:hover { color: var(--text); background: var(--workbench-hover); }
+.tab-menu :is(.overflow-item,.overflow-close):focus-visible,.context-menu .context-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--workbench-hover); }
+
+/* Field hierarchy: title, encoding/actions, input, then metadata. */
+.tool-page { padding: 16px 18px 20px; }
+.tool-page .tool-grid, .tool-page .gcm-grid { gap: 12px 16px; align-items: start; }
+.tool-page .field-label { font-size: 13px; font-weight: 600; line-height: 1.6; min-height: 24px; margin-bottom: 4px; }
+.tool-page .tool-option > span { font-size: 13px; font-weight: 500; }
+.tool-page .field-control-row { min-height: 32px; align-items: center; gap: 6px; margin-bottom: 4px; }
+.tool-page .field-actions { gap: 5px; }
+.tool-page .segmented { padding: 2px; border: 0; gap: 1px; min-height: 32px; }
+.tool-page :is(.segment,.generic-tool .segment) { min-height: 28px; padding: 4px 8px; font-size: 12px; line-height: 1.5; }
+.tool-page .segment.active { font-weight: 600; box-shadow: var(--surface-shadow); }
+.tool-page .field-control-row .small-button { min-height: 32px; padding: 4px 8px; font-size: 12px; line-height: 1.5; border-radius: 8px; border-color: var(--line-subtle); background: var(--panel-2); }
+.tool-page .field-control-row .small-button:hover { background: var(--workbench-hover); }
+.tool-page .field-shell { border-radius: var(--radius-control); background: var(--panel); box-shadow: var(--surface-shadow); }
+.tool-page .field-shell > textarea { padding: 10px 12px; border-radius: 11px 11px 0 0; line-height: 1.65; }
+.tool-page .field-compact .field-shell > textarea { padding-block: 8px; }
+.tool-page .field-shell > input { min-height: 38px; padding: 8px 12px; line-height: 1.5; }
+.tool-page .field-toolbar { min-height: 30px; padding: 3px 9px; background: var(--panel-2); border-top: 1px solid var(--line-subtle); border-radius: 0 0 11px 11px; }
+.tool-page .field-toolbar :is(.byte-count,.wp-field-inspection) { font-size: 11px; line-height: 1.6; }
+.tool-page .field-help { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.tool-page :is(input,textarea)::placeholder { color: var(--muted); opacity: .85; }
+.tool-page .field-shell:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent); }
+.tool-page .field-shell.invalid { border-color: var(--danger); box-shadow: 0 0 0 2px color-mix(in srgb,var(--danger) 18%,transparent); }
+.tool-page :is(.tool-option > select.option-select,.field-simple select) { min-height: 36px; border-radius: 8px; padding: 6px 10px; }
+.crypto-contract-page .crypto-contract-details { margin: 8px 0 18px; }
+.crypto-contract-page .crypto-contract-details > summary { padding: 5px 0; font-size: 12px; color: var(--muted); }
+
+/* One visual scale for execution, while keeping page-owned order and states. */
+.tool-page .operation-controls { margin-block: 14px 10px; gap: 7px; }
+html .tool-page .operation-controls > .command-bar > .command-action {
+  min-height: 36px; min-width: 92px; padding: 6px 14px; border-radius: 9px; font-size: 13px; font-weight: 500;
+}
+html .tool-page .operation-controls > .command-bar > .command-action:hover:not(:disabled) { box-shadow: none; background: var(--workbench-hover); }
+html .tool-page .operation-controls > .command-bar > .command-action:is(.primary-action,.is-primary):hover:not(:disabled) { background: var(--accent); filter: brightness(1.05); }
+.tool-page .operation-controls > .operation-status { font-size: 12px; }
+.tool-page :is(.cr-actions,.ab-main-actions) button { min-height: 36px; padding: 6px 14px; border-radius: 9px; font-size: 13px; }
+.wp-conversion-recovery .cr-actions [data-uc-inspect] { background: var(--panel-2); color: var(--text); border-color: var(--line); font-weight: 500; }
+.wp-heavy-actions button,.wp-file-hash-actions button { min-height: 36px; border-radius: 8px; }
+
+/* Home is an index of tasks, not a stack of nested green frames. */
+.home-page.wp-task-launcher { border: 0; border-radius: 0; background: var(--bg); padding: 18px; margin: 0; }
+.home-page .wp-task-launcher-head h1 { margin: 0 0 22px; font-size: 24px; line-height: 1.4; font-weight: 600; letter-spacing: -.3px; }
+.home-page .wp-task-launcher-head { margin-bottom: 20px; align-items: flex-start; text-align: left; }
+.home-page .wp-task-launcher-head h2 { font-size: 16px; font-weight: 600; }
+.home-page .wp-task-launcher-head p { font-size: 13px; line-height: 1.65; }
+.home-page .wp-task-grid { gap: 12px; margin-top: 0; }
+.home-page .wp-task-card { padding: 14px; border-radius: var(--radius-card); border-color: var(--line-subtle); background: var(--panel); box-shadow: var(--surface-shadow); }
+.home-page .wp-task-card h3 { font-size: 15px; font-weight: 600; }
+.home-page .wp-task-card header p { margin: 6px 0 14px; font-size: 12px; line-height: 1.7; }
+.home-page .wp-task-links { gap: 6px; }
+.home-page .wp-task-links button { min-height: 56px; padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; background: var(--panel-2); }
+.home-page .wp-task-links button strong { font-size: 13px; font-weight: 600; }
+.home-page .wp-task-links button span { margin-top: 4px; font-size: 12px; line-height: 1.6; }
+.home-page .wp-task-links button:hover { background: var(--workbench-hover); border-color: var(--line); }
+.home-page [data-wp-home-search] { min-height: 36px; padding: 7px 12px; border-radius: 8px; border-color: var(--line); font-size: 13px; }
+
+/* Specialized forms retain their own structure and scroll ownership. */
+.tool-page :is(.cert-chain-panel,.cert-result-panel,.protocol-inputs) { background: var(--panel); border-radius: var(--radius-card); padding: 14px; }
+.tool-page :is(.cert-chain-panel,.cert-result-panel) { border-color: var(--panel-edge); }
+.cert-format-layout { gap: 12px; align-items: stretch; }
+.cert-format-tool .cert-analysis-output:empty { min-height: 160px; }
+.cert-format-tool .cert-result-panel { min-height: 240px; }
+.tool-page .cert-node { min-height: 36px; border-radius: 8px; }
+.tool-page .cert-node span { font-size: 11px; }
+.wp-conversion-recovery { gap: 12px; }
+.wp-conversion-recovery .cr-grid { gap: 12px; }
+.wp-conversion-recovery label { gap: 7px; font-size: 13px; }
+.wp-conversion-recovery :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]) { border-color: var(--control-line); border-radius: 8px; background: var(--panel); }
+.wp-conversion-recovery :is(select,input):not([type="checkbox"]):not([type="radio"]):not([type="file"]) { min-height: 38px; padding: 7px 10px; }
+.wp-conversion-recovery textarea { padding: 12px; font-family: var(--mono); font-size: 13px; line-height: 1.65; }
+.wp-conversion-recovery :is(.cr-note,.uc-heading span) { font-size: 12px; line-height: 1.7; }
+.wp-conversion-recovery .uc-panel { padding: 14px; gap: 12px; background: var(--panel); }
+.wp-conversion-recovery .uc-heading strong { font-size: 15px; font-weight: 600; }
+.wp-conversion-recovery .uc-panel details { border-radius: 0; padding-top: 10px; }
+.wp-conversion-recovery .uc-panel summary { font-size: 13px; font-weight: 500; }
+.wp-asn1-builder :is(.ab-tree-pane,.ab-editor) { padding: 16px; background: var(--panel); }
+.wp-asn1-builder .ab-editor > .ab-toolbar { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 14px; }
+.wp-asn1-builder .ab-editor > .ab-toolbar > label { grid-column: 1 / -1; }
+.wp-asn1-builder .ab-editor > .ab-toolbar > button { min-height: 36px; width: 100%; border-radius: 8px; }
+.tool-page :is(.protocol-filters,.protocol-auxiliary,.protocol-optional-section) > summary { font-size: 13px; font-weight: 500; }
+.tool-page :is(.result-table,.protocol-table,.cr-table table) { font-size: 13px; line-height: 1.55; }
+.tool-page :is(.result-table,.protocol-table,.cr-table table) th { font-size: 12px; font-weight: 600; background: var(--panel-2); }
+.tool-page :is(.result-table,.protocol-table,.cr-table table) :is(th,td) { padding: 6px 8px; }
+.tool-page :is(.result-table,.protocol-table,.cr-table table) thead th { position: sticky; top: 0; z-index: 2; box-shadow: 0 1px 0 var(--line); }
+.tool-page :is(.result-table,.protocol-table,.cr-table table) td { border-color: var(--line-subtle); }
+.tool-page :is(.result-table,.protocol-table,.cr-table table) tbody tr:hover > td { background: var(--workbench-hover); }
+.tool-page .cert-check-table { table-layout: fixed; min-width: 560px; }
+.tool-page .cert-check-table :is(th,td):first-child { width: 100px; }
+.tool-page .cert-check-table :is(th,td):nth-child(2) { width: 42%; overflow-wrap: anywhere; }
+.tool-page .cert-check-table :is(th,td):last-child { width: 80px; }
+.tool-page .cert-check-table .table-tag { white-space: nowrap; padding: 3px 7px; border-radius: 5px; font-size: 12px; }
+.tool-page :is(.hash-value-cell,.curve-params,.curve-parameter-value,pre) { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tool-page input[type="file"]::file-selector-button { font: inherit; min-height: 30px; padding: 4px 10px; margin-right: 10px; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+[data-learning-panel] { margin: 12px 16px 0; border-color: var(--line-subtle); border-radius: var(--radius-card); background: var(--panel); }
+[data-learning-panel] > summary { padding: 9px 14px; }
+[data-learning-panel] .learn-summary { color: var(--muted); opacity: 1; }
+[data-learning-panel] > [data-learning-body] { border-top-color: var(--line-subtle); padding: 0 18px 18px; }
+[data-learning-panel] .learn-fact { border-bottom-color: var(--line-subtle); }
+[data-learning-panel] .learn-formula { border-left-color: var(--accent); border-radius: 0 8px 8px 0; background: var(--panel-2); }
+.wp-dialog h2 { font-size: 18px; font-weight: 600; }
+/* Productivity dialogs are mounted beside #app, so they need the same user
+   zoom and logical viewport as the application shell. */
+.wp-dialog-overlay {
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: calc(100vw * var(--desktop-inverse-scale) * var(--ui-inverse-scale));
+  height: calc(100vh * var(--desktop-inverse-scale) * var(--ui-inverse-scale));
+  zoom: var(--ui-scale);
+  place-items: center;
+  padding: calc(20px * var(--desktop-inverse-scale) * var(--ui-inverse-scale));
+  background: var(--overlay-surface);
+}
+.wp-dialog {
+  width: min(760px, calc(100vw * var(--desktop-inverse-scale) * var(--ui-inverse-scale) - 40px));
+  max-height: calc(100vh * var(--desktop-inverse-scale) * var(--ui-inverse-scale) - 40px);
+  min-height: 0;
+  border-color: var(--panel-edge);
+  border-radius: var(--radius-dialog);
+  background: var(--panel);
+  box-shadow: var(--dialog-shadow);
+  container-type: inline-size;
+}
+.wp-dialog > header { flex: 0 0 auto; align-items: flex-start; padding: 14px 16px 12px; border-bottom-color: var(--line-subtle); }
+.wp-dialog > header p { color: var(--muted); opacity: 1; font-size: 13px; line-height: 1.65; }
+.wp-dialog-body { min-height: 0; padding: 14px 16px 16px; overscroll-behavior: contain; scrollbar-color: var(--scroll-thumb-soft) transparent; }
+.wp-dialog :is(.wp-search-input,select,textarea) { border-radius: var(--radius-control); }
+.wp-dialog :is(.wp-search-input,select,textarea,input):focus-visible { outline-offset: 2px; }
+.wp-dialog .wp-search-results { gap: 8px; }
+.wp-dialog-body:has(> .wp-search-body) { display: flex; flex-direction: column; overflow: hidden; }
+.wp-search-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.wp-search-controls,.wp-search-footer { flex: 0 0 auto; }
+.wp-search-body .wp-search-results { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-color: var(--scroll-thumb-soft) transparent; padding: 3px; align-content: start; }
+.wp-search-body .wp-search-footer { color: var(--muted); opacity: 1; }
+.wp-dialog :is(.wp-search-item,.wp-favourite-row) { border-radius: 10px; background: var(--panel-2); }
+.wp-dialog .wp-search-item.is-selected { border-color: var(--accent); background: var(--workbench-active); }
+.wp-dialog :is(.wp-search-open,.wp-favourite-row > button:first-child) { padding: 11px 12px; gap: 4px; }
+.wp-dialog :is(.wp-search-open span,.wp-favourite-row span,.wp-tray-item header span) { opacity: 1; color: var(--muted); }
+.wp-dialog .wp-tray-item { border-color: var(--line-subtle); border-radius: var(--radius-control); background: var(--panel-2); }
+.wp-dialog .wp-empty { padding: 24px 18px; border: 0; border-radius: var(--radius-control); background: var(--panel-2); color: var(--muted); opacity: 1; line-height: 1.7; }
+.wp-dialog .wp-star { color: var(--accent); font-size: 21px; }
+/* Parsing and certificate export prompts also live directly under body. */
+.protocol-parse-dialog-backdrop,.cert-export-dialog-backdrop {
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: calc(100vw * var(--desktop-inverse-scale) * var(--ui-inverse-scale));
+  height: calc(100vh * var(--desktop-inverse-scale) * var(--ui-inverse-scale));
+  zoom: var(--ui-scale);
+  padding: calc(20px * var(--desktop-inverse-scale) * var(--ui-inverse-scale));
+}
+.protocol-parse-dialog{width:min(420px,calc(100vw * var(--desktop-inverse-scale) * var(--ui-inverse-scale) - 48px));}
+.cert-export-dialog{width:min(520px,calc(100vw * var(--desktop-inverse-scale) * var(--ui-inverse-scale) - 48px));}
+/* Detail dialogs live inside #app and already inherit its zoom. Apply only
+   surface and scroll treatment here, never another scale transform. */
+.tls-detail-dialog-backdrop,.esign-detail-dialog-backdrop,
+.protocol-parse-dialog-backdrop,.cert-export-dialog-backdrop { background: var(--overlay-surface); }
+.tls-detail-dialog,.esign-detail-dialog,.protocol-parse-dialog,.cert-export-dialog {
+  border-color: var(--panel-edge); border-radius: var(--radius-dialog); background: var(--panel); box-shadow: var(--dialog-shadow);
+}
+.tls-detail-dialog-head,.esign-detail-dialog-head,.cert-export-dialog-head { border-bottom-color: var(--line-subtle); background: var(--panel); }
+.tls-detail-dialog-head h2,.esign-detail-dialog-head h2,.cert-export-dialog-head h2 { font-size: 18px; line-height: 1.5; font-weight: 600; }
+.tls-detail-dialog-body,.esign-detail-dialog-body { scrollbar-color: var(--scroll-thumb-soft) transparent; overscroll-behavior: contain; }
+.tls-detail-dialog-actions,.esign-detail-dialog-actions { border-top-color: var(--line-subtle); background: var(--panel); }
+.protocol-parse-dialog,.cert-export-dialog { max-height: calc(100vh * var(--desktop-inverse-scale) * var(--ui-inverse-scale) - 40px); overflow: auto; }
+.wp-dialog > header .wp-icon-button,.tls-detail-close,.esign-dialog-close {
+  display: grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; min-height: 36px; padding: 0;
+  border: 0; border-radius: 9px; background: var(--panel-2); color: var(--muted); font-size: 24px; line-height: 1;
+}
+.wp-dialog > header .wp-icon-button:hover,.tls-detail-close:hover,.esign-dialog-close:hover { color: var(--text); background: var(--workbench-hover); }
+.wp-dialog .help-view { padding: 0; }
+.wp-dialog .help-view h2 { margin-top: 18px; font-size: 16px; }
+.wp-dialog .help-meta { gap: 6px; margin-bottom: 14px; }
+.wp-dialog .help-meta span { border-color: transparent; background: var(--panel-2); color: var(--muted); }
+.wp-dialog .help-card { margin-top: 10px; padding: 14px 16px; border: 0; border-radius: var(--radius-control); background: var(--panel-2); }
+.wp-dialog .help-card h3 { margin-bottom: 7px; font-size: 14px; }
+.wp-dialog .help-card :is(p,li) { color: var(--muted); line-height: 1.75; }
+.wp-dialog .session-walkthrough .sw-peers { border-bottom-color: var(--line-subtle); }
+.wp-dialog .session-walkthrough .sw-message { border-radius: var(--radius-control); border-color: var(--line-subtle); }
+.wp-dialog .session-walkthrough .sw-active { outline: none; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
+.tool-page :is(.uc-panel,.cr-file,.crypto-guide-card,.crypto-lab-results,.wp-compare-panel,.wp-heavy-panel) { border-color: var(--line-subtle); border-radius: var(--radius-card); }
+.tool-page :is(.ca-finding,.ca-calculation) { border-radius: var(--radius-card); }
+.tool-page .field-output .field-shell { background: var(--panel-2); }
+body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Use actual workspace width; the sidebar and zoom consume usable space. */
+@container (max-width: 760px) {
+  .tool-page { padding: 14px 16px 18px; }
+  .tool-page .tool-grid, .tool-page .gcm-grid { column-gap: 12px; }
+  .home-page.wp-task-launcher { padding: 16px; }
+  .home-page .wp-task-launcher-head { gap: 12px; }
+}
+@container (max-width: 620px) {
+  .tool-page .tool-grid:not(.tool-grid-single), .gcm-grid,
+  .wp-conversion-recovery .cr-grid { grid-template-columns: minmax(0,1fr); }
+  .home-page .wp-task-links { grid-template-columns: minmax(0,1fr); }
+  .tool-page :is(.sm2-tabs,.rsa-tabs,.ecdsa-tabs,.attach-tabs,.cert-issue-tabs) { flex-wrap: wrap; overflow: visible; gap: 4px 8px; }
+  .tool-page :is(.sm2-tab,.rsa-tab,.ecdsa-tab,.attach-tab,.cert-issue-tab) { flex: 0 1 auto; height: auto; min-height: 34px; padding: 5px 8px; font-size: 13px; }
+}
+@container (max-width: 440px) {
+  .tool-page { padding-inline: 14px; }
+  .home-page.wp-task-launcher { padding: 20px 14px; }
+  .home-page .wp-task-card { padding: 14px; }
+  .tool-page .field-control-row { row-gap: 6px; }
+  .tool-page .field-actions { flex-wrap: wrap; }
+  [data-learning-panel] { margin-inline: 14px; }
+  .wp-dialog > header { padding: 14px 16px 12px; gap: 10px; }
+  .wp-dialog-body { padding: 14px 16px 18px; }
+  .wp-dialog .wp-transfer-controls { align-items: stretch; flex-direction: column; }
+  .wp-dialog .session-walkthrough :is(.sw-from-left,.sw-from-right) { margin-inline: 0; }
+  .wp-dialog .session-walkthrough .sw-message { padding: 10px 12px; }
+  .wp-dialog .evidence-verification .ev-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tab,.menu-leaf,.wp-task-links button,.small-button,.command-action { transition: background-color .12s ease,border-color .12s ease,color .12s ease; }
+}
+@media (max-width: 760px) {
+  .topbar { padding-left: 48px; }
+}
+@media (max-width: 1000px) {
+  .tool-page .cr-table table td { padding: 0; }
+}
+
+.har-group-location { margin: 8px 0 12px; font-size: .875rem; line-height: 1.55; overflow-wrap: anywhere; }
+.har-original-materials .protocol-copy-code { max-height: 144px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.har-original-materials .protocol-copy-head span { font-size: .8rem; line-height: 1.45; overflow-wrap: anywhere; }

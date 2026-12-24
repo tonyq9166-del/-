@@ -1,0 +1,67 @@
+/* Session-only presentation. All dimensions inherit the shared dialog scale. */
+.wp-session-dialog .wp-dialog { width: min(880px, 100%); }
+.wp-dialog .session-walkthrough { min-width: 0; }
+.wp-dialog .session-walkthrough :is(p, h3, h4, code, dd, span) { overflow-wrap: anywhere; }
+.wp-dialog .session-walkthrough .sw-overview { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 16px; }
+.wp-dialog .session-walkthrough .sw-overview p { margin: 0; font-weight: 600; }
+.wp-dialog .session-walkthrough .sw-capture-badge { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); border-radius: 20px; padding: 3px 10px; font-size: .85em; font-weight: 600; }
+.wp-dialog .session-walkthrough .sw-peers { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 0 0 10px; border: 0; background: transparent; }
+.wp-dialog .session-walkthrough .sw-peers > div { min-width: 0; display: flex; align-items: center; gap: 3px; border-radius: 12px; padding: 10px 8px; background: var(--panel-2); border: 1px solid var(--line-subtle, var(--line)); }
+.wp-dialog .session-walkthrough .sw-peers strong { font-size: 1em; }
+.wp-dialog .session-walkthrough .sw-peers span { font-size: .85em; font-family: var(--mono); }
+.wp-dialog .session-walkthrough .sw-source { color: var(--muted); font-size: .85em; margin: 8px 0 14px; }
+.wp-dialog .session-walkthrough .sw-phases { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.wp-dialog .session-walkthrough .sw-phase-button { min-width: 0; min-height: 32px; border: 1px solid var(--line-subtle, var(--line)); border-radius: 20px; padding: 5px 11px; background: var(--panel); color: var(--muted); font: inherit; font-size: .85em; cursor: pointer; }
+.wp-dialog .session-walkthrough .sw-phase-button[aria-current] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.wp-dialog .session-walkthrough .sw-navigation { justify-content: space-between; gap: 8px; margin: 0 0 16px; }
+.wp-dialog .session-walkthrough [data-sw-position] { font-size: .85em; color: var(--muted); text-align: center; }
+.wp-dialog .session-walkthrough .sw-timeline { position: relative; isolation: isolate; }
+.wp-dialog .session-walkthrough .sw-timeline::before { content: ''; position: absolute; z-index: -1; inset: 8px 16px; border-inline: 1px dashed var(--line); pointer-events: none; }
+.wp-dialog .session-walkthrough .sw-message { position: relative; min-width: 0; border: 1px solid var(--line-subtle, var(--line)); border-radius: 14px; padding: 14px 16px 10px; margin-top: 0; margin-bottom: 14px; background: var(--panel); box-shadow: var(--surface-shadow); scroll-margin-top: 12px; }
+.wp-dialog .session-walkthrough .sw-from-left { margin-left: 0; margin-right: 8%; border-left: 3px solid color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.wp-dialog .session-walkthrough .sw-from-right { margin-left: 8%; margin-right: 0; border-right: 3px solid color-mix(in srgb, var(--muted) 70%, var(--line)); }
+.wp-dialog .session-walkthrough .sw-direction-unknown { margin-inline: 4%; border-style: dashed; }
+.wp-dialog .session-walkthrough .sw-active { outline: none; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 4%, var(--panel)); }
+.wp-dialog .session-walkthrough .sw-direction { display: flex; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--line-subtle, var(--line)); text-align: left; }
+.wp-dialog .session-walkthrough .sw-direction strong { color: var(--accent); font-size: .9em; }
+.wp-dialog .session-walkthrough .sw-direction span { font-size: .8em; color: var(--muted); }
+.wp-dialog .session-walkthrough .sw-message-title { margin: 0; font-size: 1.05em; line-height: 1.5; }
+.wp-dialog .session-walkthrough .sw-message-original { font-family: var(--mono); color: var(--muted); font-size: .8em; margin: 2px 0 8px; }
+.wp-dialog .session-walkthrough .sw-message-purpose { margin: 0 0 10px; }
+.wp-dialog .session-walkthrough .sw-parameters { padding: 0; }
+.wp-dialog .session-walkthrough .sw-parameters > summary { color: var(--accent); padding: 8px 0 4px; }
+.wp-dialog .session-walkthrough .sw-location-note { color: var(--muted); font-size: .85em; margin: 12px 0; }
+.wp-dialog .session-walkthrough .sw-fields-nav { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0; }
+.wp-dialog .session-walkthrough .sw-field-jump { max-width: 100%; border: 1px solid var(--line-subtle, var(--line)); border-radius: 6px; padding: 4px 8px; background: var(--panel); color: var(--accent); font: inherit; font-size: .8em; overflow-wrap: anywhere; cursor: pointer; }
+.wp-dialog .session-walkthrough .sw-field { padding: 14px 0; border-top: 1px solid var(--line-subtle, var(--line)); }
+.wp-dialog .session-walkthrough .sw-field-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wp-dialog .session-walkthrough .sw-field-heading h4 { margin: 0; font-size: 1em; }
+.wp-dialog .session-walkthrough .sw-field-size { flex-shrink: 0; font-size: .8em; color: var(--muted); }
+.wp-dialog .session-walkthrough .sw-field-original { display: block; color: var(--muted); font-family: var(--mono); font-size: .8em; margin-top: 2px; }
+.wp-dialog .session-walkthrough .sw-field-purpose { margin: 8px 0; }
+.wp-dialog .session-walkthrough .sw-field-location { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; font-size: .85em; margin: 10px 0; padding: 10px 12px; border-radius: 8px; background: var(--panel-2); }
+.wp-dialog .session-walkthrough .sw-field-location dt { color: var(--muted); }
+.wp-dialog .session-walkthrough .sw-field-location dd { margin: 0; min-width: 0; }
+.wp-dialog .session-walkthrough .sw-field-note { margin: 8px 0; color: var(--muted); font-size: .85em; }
+.wp-dialog .session-walkthrough .sw-field-value { font-family: var(--mono); font-size: .85em; margin: 8px 0; }
+.wp-dialog .session-walkthrough .sw-field-notes { margin: 8px 0; }
+.wp-dialog .session-walkthrough .sw-note-toggle { color: var(--muted); font: inherit; font-size: .85em; border: 0; background: transparent; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.wp-dialog .session-walkthrough .sw-byte-toggle { font-size: .85em; min-height: 30px; padding: 4px 10px; }
+.wp-dialog .session-walkthrough .sw-field-bytes pre { margin-bottom: 0; max-height: 12rem; }
+.wp-dialog .session-walkthrough :is(.sw-capture-note, .sw-reference-observation) { color: var(--muted); font-size: .85em; }
+.wp-dialog .session-walkthrough .sw-capture-note { padding: 10px 12px; background: var(--panel-2); border-radius: 10px; margin: 14px 0 18px; }
+.wp-dialog .session-walkthrough .sw-reference { border: 1px solid var(--line-subtle, var(--line)); border-radius: 12px; padding: 12px 14px; margin: 18px 0; }
+.wp-dialog .session-walkthrough .sw-reference > summary { font-weight: 600; }
+.wp-dialog .session-walkthrough .sw-reference label { display: block; }
+.wp-dialog .session-walkthrough .sw-reference select { width: 100%; margin-top: 6px; }
+.wp-dialog .session-walkthrough .sw-step { border: 0; border-top: 1px solid var(--line-subtle, var(--line)); border-radius: 0; padding: 12px 0; margin: 12px 0 0; }
+.wp-dialog .session-walkthrough .sw-step h3 { font-size: 1em; margin: 0 0 6px; }
+.wp-dialog .session-walkthrough .sw-verification > h3 { font-size: 1.05em; margin-bottom: 6px; }
+.wp-dialog .session-walkthrough :is(button, summary, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wp-dialog .session-walkthrough [hidden] { display: none !important; }
+@container (max-width: 620px) {
+  .wp-dialog .session-walkthrough .sw-message { margin-inline: 0; padding: 12px; }
+  .wp-dialog .session-walkthrough .sw-peers { gap: 8px; }
+  .wp-dialog .session-walkthrough .sw-field-location { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .wp-dialog .session-walkthrough .sw-field-location dd + dt { margin-top: 6px; }
+}

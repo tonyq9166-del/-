@@ -1,0 +1,15 @@
+.crypto-material-hint{color:var(--muted, #65766f);font-size:13px;line-height:1.65;margin:6px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.crypto-material-vector{margin:16px 0;min-width:0;border-top:1px solid var(--border, #dce5e0);padding-top:12px}
+.crypto-material-vector summary{cursor:pointer;font-weight:600}
+.crypto-material-vector p{font-size:13px;line-height:1.7;color:var(--muted, #65766f)}
+.crypto-material-vector label{display:block;margin:10px 0 6px;font-size:13px}
+.crypto-material-vector textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;padding:10px;border:1px solid var(--border, #dce5e0);border-radius:8px;background:var(--panel, #fff);color:var(--text, #22342d);font:12px/1.6 ui-monospace,Consolas,monospace}
+.crypto-material-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.crypto-material-vector pre{font:12px/1.8 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;margin:10px 0;padding:12px;background:var(--panel-2, #f3f7f4);color:var(--text, #22342d);border-radius:8px}
+
+.crypto-material-vector [data-material-vector-notice]{text-align:center}
+.tool-page details.crypto-material-hint{border:0;padding:0;background:transparent;border-radius:0}
+.crypto-material-hint summary{cursor:pointer;font-size:13px;font-weight:400;color:var(--muted)}
+.crypto-material-hint p{margin:6px 0;font-size:13px;color:var(--muted)}
+
+.crypto-material-actions .command-action{height:auto;min-height:36px;min-width:0;padding:7px 12px;border-radius:6px;font-size:13px;line-height:1.5}

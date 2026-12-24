@@ -1,0 +1,126 @@
+/* Electronic-signature result presentation only. Shared by both product names. */
+.esign-tool .esign-layout { gap: 24px; }
+.esign-tool :is(.esign-list-panel, .esign-detail-panel) {
+  min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+}
+.esign-tool .esign-list-panel { container: seal-list / inline-size; }
+.esign-tool .esign-detail-panel { container: seal-check / inline-size; padding-top: 20px; border-top: 1px solid var(--line); }
+.esign-tool .esign-summary-strip {
+  gap: 8px 24px; margin-bottom: 14px; padding: 0 0 12px;
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent;
+}
+.esign-tool .esign-summary-strip strong { font-weight: 500; }
+.esign-tool .esign-summary-strip span { gap: 8px; font-variant-numeric: tabular-nums; }
+.esign-tool :is(.esign-signature-table, .esign-cert-table) { width: 100%; table-layout: fixed; }
+.esign-tool .esign-signature-table :is(th, td) { width: auto; vertical-align: top; }
+.esign-tool .esign-signature-table :is(th, td):nth-child(1) { width: 42%; }
+.esign-tool .esign-signature-table :is(th, td):nth-child(2) { width: 22%; }
+.esign-tool .esign-signature-table :is(th, td):nth-child(3) { width: 18%; }
+.esign-tool .esign-signature-table :is(th, td):nth-child(4) { width: 18%; }
+.esign-tool .esign-select {
+  display: inline; max-width: 100%; padding: 0; border: 0; border-radius: 2px;
+  color: var(--text); background: transparent; font: inherit; font-weight: 500; line-height: 1.65;
+  text-align: left; overflow-wrap: anywhere; cursor: pointer;
+}
+.esign-tool .esign-select:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.esign-tool .esign-select:focus-visible,
+.esign-tool .esign-value-disclosure > summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+.esign-tool .esign-signature-index { font-variant-numeric: tabular-nums; }
+.esign-tool .esign-source-text {
+  display: block; margin-top: 4px; color: var(--muted); font-size: 13px;
+  font-weight: 400; line-height: 1.65; overflow-wrap: anywhere;
+}
+.esign-tool .status-chip { white-space: nowrap; }
+.esign-tool .esign-current-signature { min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.65; overflow-wrap: anywhere; }
+.esign-tool .esign-validation-toolbar { align-items: center; gap: 12px; padding-bottom: 12px; }
+.esign-tool .esign-validation-toolbar .esign-detail-button { flex: 0 0 auto; width: auto; min-width: 120px; }
+.esign-tool .esign-check-table { width: 100%; table-layout: fixed; }
+.esign-tool .esign-check-table :is(th, td) { vertical-align: top; }
+.esign-tool .esign-check-table :is(th, td):nth-child(1) { width: 22%; }
+.esign-tool .esign-check-table :is(th, td):nth-child(2) { width: 96px; }
+.esign-tool .esign-check-explanation { color: var(--text); line-height: 1.65; }
+.esign-tool .esign-check-value { margin-top: 6px; color: var(--muted); line-height: 1.65; overflow-wrap: anywhere; }
+.esign-tool .esign-value-label { display: inline; margin-right: 8px; color: var(--muted); }
+.esign-tool .esign-check-value .esign-value-disclosure { margin-top: 4px; }
+.esign-tool .esign-text-value { white-space: pre-wrap; overflow-wrap: anywhere; }
+.esign-tool .esign-technical-value { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.esign-tool .esign-detail-dialog {
+  width: min(calc(1120px * var(--ui-inverse-scale)), calc(100vw * var(--desktop-inverse-scale) * var(--ui-inverse-scale) - 56px));
+}
+.esign-tool .esign-detail-dialog-head { padding: 16px 20px; }
+.esign-tool .esign-detail-dialog-head h2 { font-size: 18px; font-weight: 600; }
+.esign-tool .esign-detail-dialog-body { container: seal-detail / inline-size; padding: 4px 20px 20px; overscroll-behavior: contain; }
+.esign-tool :is(.esign-facts-grid, .esign-technical-facts, .esign-meta-grid) { margin: 0; padding: 0; }
+.esign-tool .esign-facts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.esign-tool .esign-facts-grid > div { min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.esign-tool :is(.esign-facts-grid, .esign-technical-facts, .esign-meta-grid) dt { margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.esign-tool :is(.esign-facts-grid, .esign-technical-facts, .esign-meta-grid) dd { min-width: 0; margin: 0; color: var(--text); line-height: 1.65; overflow-wrap: anywhere; }
+.esign-tool .esign-technical-facts { display: grid; gap: 0; margin-bottom: 20px; }
+.esign-tool .esign-technical-facts > div { min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.esign-tool .esign-value-disclosure { min-width: 0; }
+.esign-tool .esign-value-disclosure > summary { width: fit-content; max-width: 100%; color: var(--accent); line-height: 1.65; cursor: pointer; overflow-wrap: anywhere; }
+.esign-tool .esign-value-disclosure > summary > span { color: var(--muted); font-size: 13px; }
+.esign-tool .esign-value-block { min-width: 0; margin-top: 8px; }
+.esign-tool .esign-value-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.esign-tool .esign-value-actions > span { color: var(--muted); font-size: 13px; }
+.esign-tool .esign-value-block textarea {
+  box-sizing: border-box; display: block; width: 100%; min-width: 0; min-height: 70px; max-height: 240px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 5px; color: var(--text); background: var(--panel-2);
+  resize: vertical; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: var(--accent);
+}
+.esign-tool .esign-value-block textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.esign-tool .esign-value-block textarea::selection { color: var(--text); background: color-mix(in srgb, var(--accent) 25%, var(--panel)); }
+.esign-tool :is(.esign-seal-image-panel, .esign-cert-panel) { margin-top: 20px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.esign-tool .cert-analysis-heading { flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 12px; }
+.esign-tool .cert-analysis-heading .esign-source-text { margin-top: 0; }
+.esign-tool .esign-seal-image-body { grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.esign-tool .esign-seal-image-frame { min-height: 120px; padding: 16px; background: var(--panel-2); }
+.esign-tool .esign-seal-image-frame img { min-width: 0; max-width: 100%; max-height: 160px; }
+.esign-tool .esign-seal-image-meta { gap: 8px; }
+.esign-tool .esign-seal-image-meta > div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; padding: 4px 0; border: 0; border-radius: 0; background: transparent; }
+.esign-tool .esign-seal-image-meta :is(dt, dd) { margin: 0; line-height: 1.65; }
+.esign-tool .esign-seal-image-meta dt { color: var(--muted); font-size: 13px; }
+.esign-tool .esign-seal-image-meta dd { min-width: 0; overflow-wrap: anywhere; }
+.esign-tool .esign-cert-table :is(th, td) { width: auto; vertical-align: top; overflow-wrap: anywhere; }
+.esign-tool .esign-cert-table :is(th, td):nth-child(1) { width: 36%; }
+.esign-tool .esign-cert-table :is(th, td):nth-child(2) { width: 28%; }
+.esign-tool .esign-cert-table :is(th, td):nth-child(3) { width: 23%; }
+.esign-tool .esign-cert-table :is(th, td):nth-child(4) { width: 13%; }
+.esign-tool .esign-cert-detail { padding-top: 4px; }
+.esign-tool .esign-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.esign-tool .esign-meta-grid > div { padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+@container seal-list (max-width: 640px) {
+  .esign-tool .esign-signature-table, .esign-tool .esign-signature-table tbody { display: block; }
+  .esign-tool .esign-signature-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .esign-tool .esign-signature-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px; border-bottom: 1px solid var(--line); }
+  .esign-tool .esign-signature-table tbody tr td:nth-child(n) { display: block; width: auto; min-width: 0; padding: 0; border: 0; background: transparent; }
+  .esign-tool .esign-signature-table tbody tr.selected { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .esign-tool .esign-signature-table td[data-seal-column="identity"] { grid-row: 1; grid-column: 1; }
+  .esign-tool .esign-signature-table td[data-seal-column="status"] { grid-row: 1; grid-column: 2; }
+  .esign-tool .esign-signature-table td[data-seal-column="time"] { grid-row: 2; grid-column: 1 / -1; }
+  .esign-tool .esign-signature-table td[data-seal-column="algorithm"] { grid-row: 3; grid-column: 1 / -1; }
+  .esign-tool .esign-signature-table td[data-label]::before { content: attr(data-label) "："; color: var(--muted); margin-right: 4px; }
+}
+@container seal-check (max-width: 640px) {
+  .esign-tool .esign-validation-toolbar { align-items: flex-start; flex-wrap: wrap; }
+  .esign-tool .esign-check-table, .esign-tool .esign-check-table tbody { display: block; }
+  .esign-tool .esign-check-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .esign-tool .esign-check-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px 10px; border-bottom: 1px solid var(--line); }
+  .esign-tool .esign-check-table tbody tr td:nth-child(n) { display: block; width: auto; min-width: 0; padding: 0; border: 0; background: transparent; }
+  .esign-tool .esign-check-table td:first-child { font-weight: 500; }
+  .esign-tool .esign-check-table td:nth-child(3) { grid-column: 1 / -1; }
+}
+@container seal-detail (max-width: 640px) {
+  .esign-tool :is(.esign-facts-grid, .esign-meta-grid) { grid-template-columns: minmax(0, 1fr); }
+  .esign-tool .esign-seal-image-body { grid-template-columns: minmax(0, 1fr); }
+  .esign-tool .esign-seal-image-frame { width: min(100%, 180px); box-sizing: border-box; }
+  .esign-tool .esign-seal-image-meta > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .esign-tool .esign-cert-table, .esign-tool .esign-cert-table tbody { display: block; }
+  .esign-tool .esign-cert-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .esign-tool .esign-cert-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
+  .esign-tool .esign-cert-table tbody tr td:nth-child(n) { display: block; width: auto; min-width: 0; padding: 0; border: 0; background: transparent; }
+  .esign-tool .esign-cert-table tbody tr.selected { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .esign-tool .esign-cert-table td[data-label]::before { content: attr(data-label) "："; color: var(--muted); margin-right: 4px; }
+}

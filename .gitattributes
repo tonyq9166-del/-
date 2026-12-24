@@ -1,0 +1,10 @@
+# Vendored upstream bytes are SHA-256 pinned; Git must not rewrite line endings.
+prototype/offline-crypto-tool/vendor/forge.min.js -text
+prototype/offline-crypto-tool/vendor/argon2.umd.min.js -text
+prototype/offline-crypto-tool/vendor/code-ocr/* -text
+
+native/crypto-engine/vendor/** -text
+*.png binary
+*.ico binary
+*.gz binary
+*.bin binary

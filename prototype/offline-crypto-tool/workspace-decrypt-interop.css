@@ -1,0 +1,4 @@
+/* Local errors only; no global layout or notification changes. */
+.tool-page[data-tool-id="sm2"] [data-option-id="sm2CipherSource"] {min-width:0;max-width:100%;}
+.tool-page[data-tool-id="sm2"] [data-sm2-source-error] {display:block;max-height:3.6em;overflow:auto;overflow-wrap:anywhere;font-size:12px;line-height:1.6;}
+.tool-page[data-tool-id="sm2"] .field-help.error {overflow-wrap:anywhere;max-height:4.8em;overflow:auto;}
